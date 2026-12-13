@@ -6,9 +6,10 @@ interface Progress {
   peeked: Record<string, number>;      // solution shown
   answers: Record<string, number>;     // "quiz-id/question" -> chosen option
   visited: Record<string, number>;     // lesson -> last visit
+  levels: Record<string, number>;      // "level-1" -> time the level exam was passed
 }
 const KEY = "ml-atlas:progress";
-const empty = (): Progress => ({ passed: {}, peeked: {}, answers: {}, visited: {} });
+const empty = (): Progress => ({ passed: {}, peeked: {}, answers: {}, visited: {}, levels: {} });
 
 function load(): Progress {
   try { return { ...empty(), ...JSON.parse(localStorage.getItem(KEY) ?? "{}") }; } catch { return empty(); }
@@ -26,6 +27,7 @@ export const markPassed = (key: string) => { if (!state.passed[key]) save({ ...s
 export const markPeeked = (key: string) => save({ ...state, peeked: { ...state.peeked, [key]: Date.now() } });
 export const answer = (key: string, choice: number) => save({ ...state, answers: { ...state.answers, [key]: choice } });
 export const visit = (lesson: string) => save({ ...state, visited: { ...state.visited, [lesson]: Date.now() } });
+export const passLevel = (key: string) => { if (!state.levels[key]) save({ ...state, levels: { ...state.levels, [key]: Date.now() } }); };
 export const resetProgress = () => save(empty());
 
 /** Code the learner typed, per exercise, so a reload keeps it. */

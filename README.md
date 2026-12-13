@@ -20,12 +20,18 @@ Every lesson has the same parts:
 
 1. **The idea** in plain words, with the formulas written out and derived where it matters.
    Every named formula also appears on the searchable **formula sheet** (179 of them).
-2. **Exercises.** You implement the method yourself with NumPy: least squares, a decision tree,
+2. **A visual you can play with.** Every lesson has one: move a slider, click a point, press a step
+   button, and watch the idea happen. Drag a line to shrink the squared errors, step k-means or EM,
+   turn a matrix into a transformation of the plane, watch a network learn XOR, see where attention
+   looks, push gradient descent until it blows up.
+3. **Exercises.** You implement the method yourself with NumPy: least squares, a decision tree,
    backpropagation, attention, a DDPM step. Press **Check** and hidden tests run against your code,
    each reported as a sentence ("rows of P are distributions", "matches numerical gradients").
    Hints come one at a time; the solution is there when you are stuck.
-3. **Check your understanding.** Multiple-choice questions that explain why each answer is right
+4. **Check your understanding.** Multiple-choice questions that explain why each answer is right
    or wrong, aimed at the misconceptions people actually have.
+
+![A visual: a network learning XOR](docs/visual.png)
 
 ![An exercise after Check](docs/exercise.png)
 
@@ -40,7 +46,18 @@ saved in your browser.
 
 ## Curriculum
 
-Levels go from **Beginner** to **Senior**; each lesson shows its level, time and exercises.
+The five parts are grouped into **three levels**. Each level ends with an exam: ten questions drawn
+from its lessons' quizzes and two of its coding exercises. Pass with 100% and the next level opens;
+every answer is explained, and a retry draws new questions. Already know the material? The exam is
+the only key, so you can take it straight away.
+
+| Level | Parts |
+|---|---|
+| **1. Foundations** | Part 1 |
+| **2. Classical machine learning** | Parts 2 and 3 |
+| **3. Deep learning and beyond** | Parts 4 and 5 |
+
+Each lesson also shows its difficulty, from Beginner to Senior, its time and its exercises.
 
 | Part | Lessons |
 |---|---|
@@ -50,7 +67,7 @@ Levels go from **Beginner** to **Senior**; each lesson shows its level, time and
 | **4. Deep learning** (14) | The perceptron · Neural networks and backpropagation · Automatic differentiation · Optimisers: momentum to Adam · Initialisation, normalisation and residuals · Regularising neural networks · Convolutional networks · Recurrent networks and LSTMs · Embeddings and word2vec · Attention · The Transformer · Autoencoders and VAEs · Generative adversarial networks · Diffusion models |
 | **5. Advanced topics** (14) | Bayesian linear regression · Gaussian processes · Time series forecasting · Recommender systems · Multi-armed bandits · MDPs, value iteration and Q-learning · Policy gradients and PPO · Graph neural networks · Tokenisation and BPE · Large language models · Interpreting models · Calibration and uncertainty · Causal inference and A/B testing · Machine learning in production |
 
-In total: 112 coding exercises, 224 quiz questions, about 41 hours of material.
+In total: 56 interactive visuals, 112 coding exercises, 224 quiz questions, 3 level exams, about 41 hours of material.
 
 ## Run it on your own computer
 
@@ -126,14 +143,16 @@ def test_values():
 <!-- /quiz -->
 ```
 
-Link to another lesson with `[text](#/lesson/<file-name-without-number>)`.
+Link to another lesson with `[text](#/lesson/<file-name-without-number>)`. Put a visual on its own
+line with `<!-- viz: name -->`; the names are the keys of the table in
+[`src/viz/index.ts`](src/viz/index.ts), and the build fails on a lesson without one or with an unknown name.
 
 ### Checks
 
 ```bash
 npm run build   # lint every lesson (front matter, KaTeX, links, ids), type-check, build
 npm run check   # run every exercise in Pyodide: the solution must pass all tests, the starter must fail
-npm run e2e     # Playwright: every lesson on a phone and a desktop, solutions pass in the browser
+npm run e2e     # Playwright: every lesson and its visual on a phone and a desktop, solutions pass, a level exam opens the next level
 ```
 
 CI runs all three on every push, deploys the site to GitHub Pages, and attaches the offline zip to

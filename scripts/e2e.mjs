@@ -17,9 +17,11 @@ for (let i = 0; i < 50; i++) { try { await fetch(base); break; } catch { await n
 
 const problems = [];
 const browser = await chromium.launch();
-async function open(label, opts, theme) {
+/** unlocked: start with the Level 1 and 2 exams passed, so every lesson opens */
+async function open(label, opts, theme, unlocked = true) {
   const ctx = await browser.newContext(opts);
   await ctx.addInitScript((t) => { try { localStorage.setItem("ml-atlas:theme", t); } catch {} }, theme);
+  if (unlocked) await ctx.addInitScript(() => { try { if (!localStorage.getItem("ml-atlas:progress")) localStorage.setItem("ml-atlas:progress", JSON.stringify({ levels: { "level-1": 1, "level-2": 1 } })); } catch {} });
   const page = await ctx.newPage();
   page.on("pageerror", (e) => problems.push(`${label}: page error ${e.message}`));
   page.on("console", (m) => { if (m.type() === "error") problems.push(`${label}: console ${m.text()}`); });
@@ -43,6 +45,9 @@ for (const [label, opts, theme] of [["phone", { viewport: { width: 390, height: 
     await page.goto(`${base}#/lesson/${l.id}`);
     try { await page.getByRole("heading", { level: 1, name: l.title }).waitFor({ timeout: 10000 }); }
     catch { problems.push(`${label}: lesson ${l.id} did not render`); continue; }
+    // the lesson's visual loads and draws
+    try { await page.locator("figure.viz").first().waitFor({ timeout: 10000 }); }
+    catch { problems.push(`${label}: ${l.id} shows no visual`); }
     const katexErrors = await page.locator(".katex-error").count();
     if (katexErrors) problems.push(`${label}: ${l.id} has ${katexErrors} formulas KaTeX could not render`);
     await overflow(page, label, l.id);
@@ -107,7 +112,37 @@ for (const [label, opts, theme] of [["phone", { viewport: { width: 390, height: 
   await page.context().close();
 }
 
+// 3. levels: Level 2 is locked until the Level 1 exam is passed with 100%
+{
+  const page = await open("levels", { viewport: { width: 1400, height: 900 } }, "light", false);
+  const l2 = lessons.find((l) => l.track === "supervised");
+  await page.goto(`${base}#/lesson/${l2.id}`);
+  if (!(await page.getByRole("heading", { name: /Level 2 is locked/ }).count())) problems.push("levels: a Level 2 lesson opens before the Level 1 exam");
+  await page.goto(`${base}#/level/1`);
+  await page.getByRole("heading", { name: /Level 1 exam/ }).waitFor();
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("ml-atlas:exam:1")));
+  const quizOf = (key) => {
+    const [quiz, i] = key.split("/");
+    for (const l of lessons) for (const b of l.blocks) if (b.type === "quiz" && b.id === quiz) return b.questions[Number(i)];
+  };
+  if (saved.qs.length !== 10 || saved.ex.length !== 2) problems.push(`levels: the exam has ${saved.qs.length} questions and ${saved.ex.length} exercises`);
+  const qs = page.locator("fieldset.question");
+  for (const [i, key] of saved.qs.entries()) await qs.nth(i).locator("label.option").nth(quizOf(key).options.findIndex((o) => o.correct)).click();
+  await page.getByRole("button", { name: /Check answers/ }).click();
+  if ((await page.locator(".why.good").count()) !== 10) problems.push("levels: right answers are not all explained");
+  for (const [i] of saved.ex.entries()) {
+    const ex = page.locator("section.exercise").nth(i);
+    await ex.getByRole("button", { name: "Solution" }).click();
+    await ex.getByRole("button", { name: /^Check/ }).click();
+    await ex.getByText(/All \d+ checks passed\./).waitFor({ timeout: 90000 }).catch(() => problems.push(`levels: exam exercise ${i + 1} did not pass`));
+  }
+  await page.getByText("✓ Passed with 100%").waitFor({ timeout: 10000 }).catch(() => problems.push("levels: 100% does not pass the exam"));
+  await page.goto(`${base}#/lesson/${l2.id}`);
+  await page.getByRole("heading", { level: 1, name: l2.title }).waitFor({ timeout: 10000 }).catch(() => problems.push("levels: passing Level 1 does not open Level 2"));
+  await page.context().close();
+}
+
 await browser.close();
 server.kill();
 if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
-console.log(`e2e ok: ${lessons.length} lessons on phone and desktop, Python checks passed`);
+console.log(`e2e ok: ${lessons.length} lessons with visuals on phone and desktop, Python checks passed, level exam opens the next level`);

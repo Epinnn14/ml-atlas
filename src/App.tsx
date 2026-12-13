@@ -4,6 +4,8 @@ import Home from "./pages/Home.tsx";
 import LessonPage from "./pages/LessonPage.tsx";
 import Formulas from "./pages/Formulas.tsx";
 import Playground from "./pages/Playground.tsx";
+import LevelExam from "./pages/LevelExam.tsx";
+import { STAGES } from "./lib/levels.ts";
 import Search from "./components/Search.tsx";
 import { lessonById } from "./content.ts";
 
@@ -48,10 +50,11 @@ export default function App() {
   const [theme, toggle] = useTheme();
   const page = route[0] ?? "";
   // start Python as soon as a page with code is open
-  useEffect(() => { if (page === "lesson" || page === "playground") warmUp().catch(() => {}); }, [page]);
+  useEffect(() => { if (page === "lesson" || page === "playground" || page === "level") warmUp().catch(() => {}); }, [page]);
 
   let body;
   if (page === "lesson" && route[1] && lessonById.has(route[1])) body = <LessonPage key={route[1]} lesson={lessonById.get(route[1])!} />;
+  else if (page === "level" && STAGES.some((s) => String(s.n) === route[1])) body = <LevelExam key={route[1]} stage={STAGES.find((s) => String(s.n) === route[1])!} />;
   else if (page === "formulas") body = <Formulas />;
   else if (page === "playground") body = <Playground />;
   else if (page === "" ) body = <Home />;

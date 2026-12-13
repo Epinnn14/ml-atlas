@@ -3,6 +3,7 @@ import { exercisesOf, LESSONS, lessonsOf, TOTAL_EXERCISES, TRACKS } from "../con
 import type { Lesson } from "../lib/lesson.ts";
 import { useProgress } from "../lib/progress.ts";
 import Level from "../components/Level.tsx";
+import { CODING, levelKey, QUESTIONS, STAGES, stageOpen } from "../lib/levels.ts";
 
 export function lessonState(l: Lesson, p: ReturnType<typeof useProgress>): "done" | "started" | "new" {
   const ex = exercisesOf(l);
@@ -36,42 +37,65 @@ export default function Home() {
         </div>
       </section>
 
-      <ol className="tracks">
-        {TRACKS.map((t, ti) => {
-          const ls = lessonsOf(t.id);
-          const done = ls.filter((l) => lessonState(l, p) === "done").length;
+      <ol className="stages">
+        {STAGES.map((st) => {
+          const open = stageOpen(p.levels, st.n);
+          const done = !!p.levels[levelKey(st.n)];
           return (
-            <li key={t.id} className="track" id={`track-${t.id}`}>
-              <div className="track-head">
-                <span className="track-n">Part {ti + 1}</span>
-                <h2>{t.title}</h2>
-                <p>{t.blurb}</p>
-                <p className="small muted">{done} of {ls.length} lessons finished</p>
-              </div>
-              <ol className="lesson-list">
-                {ls.map((l) => {
-                  const st = lessonState(l, p);
-                  const ex = exercisesOf(l).length;
-                  return (
-                    <li key={l.id} className={st}>
-                      <a href={`#/lesson/${l.id}`}>
-                        <span className="state" aria-label={st === "done" ? "finished" : st === "started" ? "started" : "not started"}>
-                          {st === "done" ? "✓" : ""}
-                        </span>
-                        <span className="l-main">
-                          <strong>{l.title}</strong>
-                          <span className="l-sum">{l.summary}</span>
-                        </span>
-                        <span className="l-meta">
-                          <Level level={l.level} />
-                          <span>{l.minutes} min · {ex} exercise{ex === 1 ? "" : "s"}</span>
-                        </span>
-                      </a>
-                    </li>
-                  );
-                })}
-              </ol>
-            </li>
+          <li key={st.n} className={`stage${open ? "" : " locked"}`} aria-labelledby={`stage-${st.n}`}>
+            <header className="stage-head">
+              <h2 id={`stage-${st.n}`}>
+                {!open && <span aria-hidden="true">🔒 </span>}Level {st.n}: {st.title}{done && <span className="tick"> ✓</span>}
+              </h2>
+              <p>{st.blurb}{!open && ` Opens when you pass the Level ${st.n - 1} exam.`}</p>
+            </header>
+                <ol className="tracks">
+                  {TRACKS.filter((t) => st.tracks.includes(t.id)).map((t) => {
+                    const ti = TRACKS.indexOf(t);
+              const ls = lessonsOf(t.id);
+              const done = ls.filter((l) => lessonState(l, p) === "done").length;
+              return (
+                <li key={t.id} className="track" id={`track-${t.id}`}>
+                  <div className="track-head">
+                    <span className="track-n">Part {ti + 1}</span>
+                    <h3>{t.title}</h3>
+                    <p>{t.blurb}</p>
+                    <p className="small muted">{done} of {ls.length} lessons finished</p>
+                  </div>
+                  <ol className="lesson-list">
+                    {ls.map((l) => {
+                      const st = lessonState(l, p);
+                      const ex = exercisesOf(l).length;
+                      return (
+                        <li key={l.id} className={st}>
+                          <a href={`#/lesson/${l.id}`}>
+                            <span className="state" aria-label={st === "done" ? "finished" : st === "started" ? "started" : "not started"}>
+                              {st === "done" ? "✓" : ""}
+                            </span>
+                            <span className="l-main">
+                              <strong>{l.title}</strong>
+                              <span className="l-sum">{l.summary}</span>
+                            </span>
+                            <span className="l-meta">
+                              <Level level={l.level} />
+                              <span>{l.minutes} min · {ex} exercise{ex === 1 ? "" : "s"}</span>
+                            </span>
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </li>
+              );
+            })}
+                </ol>
+            <div className={`level-card${done ? " passed" : ""}`}>
+              <p><strong>Level {st.n} exam</strong> <span className="small muted">· {QUESTIONS} questions and {CODING} exercises from this level, pass with 100%</span></p>
+              {open
+                ? <a className={`btn${done ? "" : " primary"}`} href={`#/level/${st.n}`}>{done ? "✓ Passed, take it again" : `Take the Level ${st.n} exam`}</a>
+                : <a className="btn" href={`#/level/${st.n - 1}`}>Take the Level {st.n - 1} exam first</a>}
+            </div>
+          </li>
           );
         })}
       </ol>

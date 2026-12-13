@@ -1,0 +1,42 @@
+// The course in three levels. Each level ends with an exam: ten questions drawn from its lessons'
+// quizzes and two of its coding exercises. Passing with 100% opens the next level.
+import { LESSONS } from "../content.ts";
+import type { Exercise, Lesson, QuizQuestion } from "./lesson.ts";
+
+export interface Stage { n: 1 | 2 | 3; title: string; blurb: string; tracks: string[] }
+export const STAGES: Stage[] = [
+  { n: 1, title: "Foundations", blurb: "The maths and NumPy everything else is built on.", tracks: ["foundations"] },
+  { n: 2, title: "Classical machine learning", blurb: "Supervised and unsupervised models, and how to evaluate them honestly.", tracks: ["supervised", "unsupervised"] },
+  { n: 3, title: "Deep learning and beyond", blurb: "Neural networks to Transformers and diffusion, then the methods senior practitioners use.", tracks: ["deep-learning", "advanced"] },
+];
+export const QUESTIONS = 10;
+export const CODING = 2;
+
+export const stageOf = (l: Lesson): Stage => STAGES.find((s) => s.tracks.includes(l.track)) ?? STAGES[0];
+export const lessonsOfStage = (s: Stage) => LESSONS.filter((l) => s.tracks.includes(l.track));
+export const levelKey = (n: number) => `level-${n}`;
+/** Level 1 is always open; every next level opens when the exam before it is passed. */
+export const stageOpen = (passed: Record<string, number>, n: number) => n <= 1 || !!passed[levelKey(n - 1)];
+
+export interface PoolQuestion { key: string; lesson: Lesson; q: QuizQuestion }
+export interface PoolExercise { key: string; lesson: Lesson; ex: Exercise }
+export function pool(s: Stage): { questions: PoolQuestion[]; exercises: PoolExercise[] } {
+  const questions: PoolQuestion[] = [];
+  const exercises: PoolExercise[] = [];
+  for (const l of lessonsOfStage(s))
+    for (const b of l.blocks) {
+      if (b.type === "quiz") b.questions.forEach((q, i) => questions.push({ key: `${b.id}/${i}`, lesson: l, q }));
+      if (b.type === "exercise") exercises.push({ key: `${l.id}/${b.id}`, lesson: l, ex: b });
+    }
+  return { questions, exercises };
+}
+
+/** k distinct items, drawn at random. */
+export function draw<T>(items: T[], k: number): T[] {
+  const a = [...items];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a.slice(0, k);
+}
