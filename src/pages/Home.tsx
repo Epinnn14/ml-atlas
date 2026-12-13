@@ -1,5 +1,6 @@
 // The curriculum: every track and lesson, with what this learner has finished.
-import { exercisesOf, LESSONS, lessonsOf, PROJECTS, projectKey, TOTAL_EXERCISES, TRACKS } from "../content.ts";
+import { exercisesOf, isTranslated, LESSONS, lessonsOf, PROJECTS, projectKey, TOTAL_EXERCISES, TRACKS } from "../content.ts";
+import { getLocale, plural, tr } from "../lib/i18n.ts";
 import type { LessonMeta } from "../content.ts";
 import { dueReviews, useProgress } from "../lib/progress.ts";
 import Level from "../components/Level.tsx";
@@ -19,28 +20,32 @@ export default function Home() {
   const resume = LESSONS.find((l) => l.id === last);
   const minutes = LESSONS.reduce((n, l) => n + l.minutes, 0);
   const due = dueReviews(p).length;
+  const untranslated = LESSONS.filter((l) => !l.tr).length;
 
   return (
     <main id="main" tabIndex={-1} className="page home">
       <section className="intro">
-        <h1>Machine learning, worked out by hand.</h1>
+        <h1>{tr("Machine learning, worked out by hand.", "Machine learning, dikerjakan sendiri.")}</h1>
         <p className="lede">
-          {LESSONS.length} lessons from vectors and gradients to Transformers, diffusion and reinforcement learning.
-          Each one explains the idea, derives the formulas, and asks you to implement it in Python with NumPy.
-          Your code runs and is tested right here in the browser, on your own computer.
+          {tr(`${LESSONS.length} lessons from vectors and gradients to Transformers, diffusion and reinforcement learning. Each one explains the idea, derives the formulas, and asks you to implement it in Python with NumPy. Your code runs and is tested right here in the browser, on your own computer.`,
+              `${LESSONS.length} pelajaran dari vektor dan gradien sampai Transformer, diffusion, dan reinforcement learning. Setiap pelajaran menjelaskan idenya, menurunkan rumusnya, dan memintamu menerapkannya di Python dengan NumPy. Kodemu dijalankan dan dites langsung di browser, di komputermu sendiri.`)}
         </p>
+        {getLocale() === "id" && untranslated > 0 && (
+          <p className="small muted">{untranslated} dari {LESSONS.length} pelajaran belum diterjemahkan dan masih tampil dalam bahasa Inggris.</p>
+        )}
         <div className="intro-row">
           {resume
-            ? <a className="btn primary big" href={`#/lesson/${resume.id}`}>Continue: {resume.title}</a>
-            : <a className="btn primary big" href={`#/lesson/${LESSONS[0].id}`}>Start with {LESSONS[0].title}</a>}
+            ? <a className="btn primary big" href={`#/lesson/${resume.id}`}>{tr("Continue", "Lanjutkan")}: {resume.title}</a>
+            : <a className="btn primary big" href={`#/lesson/${LESSONS[0].id}`}>{tr("Start with", "Mulai dengan")} {LESSONS[0].title}</a>}
           <p className="muted">
-            {passed} of {TOTAL_EXERCISES} exercises passed · about {Math.round(minutes / 60)} hours in total
+            {tr(`${passed} of ${TOTAL_EXERCISES} exercises passed · about ${Math.round(minutes / 60)} hours in total`, `${passed} dari ${TOTAL_EXERCISES} latihan lulus · total sekitar ${Math.round(minutes / 60)} jam`)}
           </p>
         </div>
         {due > 0 && (
           <p className="review-due">
-            <strong>{due} question{due === 1 ? "" : "s"} to review.</strong> You missed {due === 1 ? "it" : "them"} in a lesson; a quick second try makes it stick.{" "}
-            <a className="btn" href="#/review">Review now</a>
+            <strong>{tr(`${due} question${due === 1 ? "" : "s"} to review.`, `${due} soal untuk diulang.`)}</strong>{" "}
+            {tr(`You missed ${due === 1 ? "it" : "them"} in a lesson; a quick second try makes it stick.`, "Kamu salah menjawabnya di pelajaran; mencoba sekali lagi membuatnya lebih melekat.")}{" "}
+            <a className="btn" href="#/review">{tr("Review now", "Ulang sekarang")}</a>
           </p>
         )}
       </section>
@@ -57,7 +62,7 @@ export default function Home() {
               <h2 id={`stage-${st.n}`}>
                 {!open && <span aria-hidden="true">🔒 </span>}Level {st.n}: {st.title}{done && <span className="tick"> ✓</span>}
               </h2>
-              <p>{st.blurb}{!open && ` Opens when you pass the Level ${st.n - 1} exam.`}</p>
+              <p>{st.blurb}{!open && " " + tr(`Opens when you pass the Level ${st.n - 1} exam.`, `Terbuka setelah kamu lulus ujian Level ${st.n - 1}.`)}</p>
             </header>
                 <ol className="tracks">
                   {TRACKS.filter((t) => st.tracks.includes(t.id)).map((t) => {
@@ -67,10 +72,10 @@ export default function Home() {
               return (
                 <li key={t.id} className="track" id={`track-${t.id}`}>
                   <div className="track-head">
-                    <span className="track-n">Part {ti + 1}</span>
+                    <span className="track-n">{tr("Part", "Bagian")} {ti + 1}</span>
                     <h3>{t.title}</h3>
                     <p>{t.blurb}</p>
-                    <p className="small muted">{done} of {ls.length} lessons finished</p>
+                    <p className="small muted">{tr(`${done} of ${ls.length} lessons finished`, `${done} dari ${ls.length} pelajaran selesai`)}</p>
                   </div>
                   <ol className="lesson-list">
                     {ls.map((l) => {
@@ -79,16 +84,16 @@ export default function Home() {
                       return (
                         <li key={l.id} className={st}>
                           <a href={`#/lesson/${l.id}`}>
-                            <span className="state" aria-label={st === "done" ? "finished" : st === "started" ? "started" : "not started"}>
+                            <span className="state" aria-label={st === "done" ? tr("finished", "selesai") : st === "started" ? tr("started", "sudah dimulai") : tr("not started", "belum dimulai")}>
                               {st === "done" ? "✓" : ""}
                             </span>
                             <span className="l-main">
-                              <strong>{l.title}</strong>
+                              <strong>{l.title}</strong>{!isTranslated(l) && <span className="en-tag" lang="en"> EN</span>}
                               <span className="l-sum">{l.summary}</span>
                             </span>
                             <span className="l-meta">
                               <Level level={l.level} />
-                              <span>{l.minutes} min · {ex} exercise{ex === 1 ? "" : "s"}</span>
+                              <span>{l.minutes} {tr("min", "mnt")} · {plural(ex, "exercise", "exercises", "latihan")}</span>
                             </span>
                           </a>
                         </li>
@@ -101,10 +106,10 @@ export default function Home() {
                 </ol>
             <ProjectCard n={st.n} open={open} />
             <div className={`level-card${done ? " passed" : ""}`}>
-              <p><strong>Level {st.n} exam</strong> <span className="small muted">· {QUESTIONS} questions and {CODING} exercises from this level, pass with 100%</span></p>
+              <p><strong>{tr(`Level ${st.n} exam`, `Ujian Level ${st.n}`)}</strong> <span className="small muted">· {tr(`${QUESTIONS} questions and ${CODING} exercises from this level, pass with 100%`, `${QUESTIONS} soal dan ${CODING} latihan dari level ini, lulus dengan nilai 100%`)}</span></p>
               {open
-                ? <a className={`btn${done ? "" : " primary"}`} href={`#/level/${st.n}`}>{done ? "✓ Passed, take it again" : `Take the Level ${st.n} exam`}</a>
-                : <a className="btn" href={`#/level/${st.n - 1}`}>Take the Level {st.n - 1} exam first</a>}
+                ? <a className={`btn${done ? "" : " primary"}`} href={`#/level/${st.n}`}>{done ? tr("✓ Passed, take it again", "✓ Lulus, kerjakan lagi") : tr(`Take the Level ${st.n} exam`, `Kerjakan ujian Level ${st.n}`)}</a>
+                : <a className="btn" href={`#/level/${st.n - 1}`}>{tr(`Take the Level ${st.n - 1} exam first`, `Kerjakan ujian Level ${st.n - 1} dulu`)}</a>}
             </div>
           </li>
           );
@@ -126,8 +131,8 @@ function ProjectCard({ n, open }: { n: number; open: boolean }) {
         <strong>{pr.title}</strong>{all && <span className="tick"> ✓</span>}
         <span className="small muted"> · {pr.summary}</span>
       </p>
-      <p className="small muted">{pr.exercises.length} steps · {pr.minutes} min{done > 0 && !all ? ` · ${done} of ${pr.exercises.length} passed` : ""}</p>
-      {open && <a className="btn" href={`#/project/${n}`}>{all ? "Open the project" : done ? "Continue the project" : "Start the project"}</a>}
+      <p className="small muted">{tr(`${pr.exercises.length} steps · ${pr.minutes} min`, `${pr.exercises.length} langkah · ${pr.minutes} mnt`)}{done > 0 && !all ? " · " + tr(`${done} of ${pr.exercises.length} passed`, `${done} dari ${pr.exercises.length} lulus`) : ""}</p>
+      {open && <a className="btn" href={`#/project/${n}`}>{all ? tr("Open the project", "Buka proyek") : done ? tr("Continue the project", "Lanjutkan proyek") : tr("Start the project", "Mulai proyek")}</a>}
     </div>
   );
 }

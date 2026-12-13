@@ -14,6 +14,8 @@ export interface Exercise {
   solution: string;
   tests: string;
   hints: string[];
+  /** translated test names, in the order the tests are defined (Indonesian lessons) */
+  checks?: string[];
 }
 export interface QuizQuestion { q: string; options: { text: string; correct: boolean }[]; why: string }
 export interface Quiz { type: "quiz"; id: string; questions: QuizQuestion[] }
@@ -80,19 +82,25 @@ function codeBlocks(body: string): { kind: string; code: string }[] {
   return out;
 }
 
-function parseExercise(id: string, title: string, body: string, file: string): Exercise {
+function parseExercise(id: string, title: string, body: string, file: string, base?: Exercise): Exercise {
   const blocks = codeBlocks(body);
-  const get = (k: string) => {
+  const get = (k: "starter" | "solution" | "tests") => {
     const b = blocks.find((x) => x.kind === k);
-    if (!b) throw new Error(`${file}: exercise ${id} has no ${k}`);
-    return b.code;
+    if (b) return b.code;
+    if (base) return base[k];
+    throw new Error(`${file}: exercise ${id} has no ${k}`);
   };
   const hints = [...body.matchAll(/<!--\s*hint:\s*([\s\S]*?)\s*-->/g)].map((h) => h[1]);
+  const checksBlock = /^~~~checks\r?\n([\s\S]*?)^~~~\s*$/m.exec(body);
+  const checks = checksBlock ? checksBlock[1].split(/\r?\n/).map((l) => l.trim()).filter(Boolean) : undefined;
   const prompt = body
     .replace(/^~~~python \w+\r?\n[\s\S]*?^~~~\s*$/gm, "")
+    .replace(/^~~~checks\r?\n[\s\S]*?^~~~\s*$/gm, "")
     .replace(/<!--\s*hint:[\s\S]*?-->/g, "")
     .trim();
-  return { type: "exercise", id, title, prompt, starter: get("starter"), solution: get("solution"), tests: get("tests"), hints };
+  const ex: Exercise = { type: "exercise", id, title, prompt, starter: get("starter"), solution: get("solution"), tests: get("tests"), hints };
+  if (checks) ex.checks = checks;
+  return ex;
 }
 
 function parseQuiz(id: string, body: string, file: string): Quiz {
@@ -120,14 +128,19 @@ function parseQuiz(id: string, body: string, file: string): Quiz {
   return { type: "quiz", id, questions };
 }
 
-/** `path` like content/02-classical/03-logistic-regression.md */
-export function parseLesson(src: string, path: string): Lesson {
+/**
+ * `path` like content/02-classical/03-logistic-regression.md. A translation (NN-slug.id.md) is parsed
+ * with the English lesson as `base`: its exercises may leave out the code, which is then taken from
+ * the English exercise with the same id, and level and minutes may be left out of the front matter.
+ */
+export function parseLesson(src: string, path: string, base?: Lesson): Lesson {
   const parts = path.replace(/\\/g, "/").split("/");
   const file = parts[parts.length - 1];
   const track = parts[parts.length - 2].replace(/^\d+-/, "");
-  const fm = /^(\d+)-(.+)\.md$/.exec(file);
+  const fm = /^(\d+)-(.+?)(?:\.id)?\.md$/.exec(file);
   if (!fm) throw new Error(`${path}: name lessons NN-slug.md`);
   const [meta, body] = frontMatter(src, path);
+  if (base) { meta.level ||= base.level; meta.minutes ||= String(base.minutes); }
   for (const k of ["title", "level", "minutes", "summary"]) if (!meta[k]) throw new Error(`${path}: front matter needs ${k}`);
   if (!LEVELS.includes(meta.level as Level)) throw new Error(`${path}: level must be one of ${LEVELS.join(", ")}`);
   const id = fm[2];
@@ -140,7 +153,7 @@ export function parseLesson(src: string, path: string): Lesson {
   while ((m = re.exec(body))) {
     const before = body.slice(last, m.index).trim();
     if (before) blocks.push(...withViz(before));
-    if (m[1]) blocks.push(parseExercise(m[1], m[2], m[3], path));
+    if (m[1]) blocks.push(parseExercise(m[1], m[2], m[3], path, base?.blocks.find((b): b is Exercise => b.type === "exercise" && b.id === m![1])));
     else blocks.push(parseQuiz(`${id}-quiz-${++quizN}`, m[4], path));
     last = m.index + m[0].length;
   }
@@ -159,4 +172,4 @@ export function parseLesson(src: string, path: string): Lesson {
   };
 }
 
-export interface Track { id: string; title: string; blurb: string }
+export interface Track { id: string; title: string; blurb: string; tr?: { title: string; blurb: string } }

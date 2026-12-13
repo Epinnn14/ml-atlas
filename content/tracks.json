@@ -1,7 +1,12 @@
 [
-  { "id": "foundations", "title": "Foundations", "blurb": "The maths and NumPy every model is built from: vectors, gradients, probability and how learning from data works." },
-  { "id": "supervised", "title": "Supervised learning", "blurb": "Predicting a label from features: linear and logistic models, trees, ensembles, SVMs and how to evaluate them honestly." },
-  { "id": "unsupervised", "title": "Unsupervised learning", "blurb": "Finding structure without labels: clustering, mixtures, dimensionality reduction and anomaly detection." },
-  { "id": "deep-learning", "title": "Deep learning", "blurb": "Neural networks from a single neuron to Transformers and diffusion models, every layer written by hand." },
-  { "id": "advanced", "title": "Advanced topics", "blurb": "What senior practitioners reach for: Bayesian methods, time series, recommenders, reinforcement learning, graphs, LLMs and ML in production." }
+  { "id": "foundations", "title": "Foundations", "blurb": "The maths and NumPy every model is built from: vectors, gradients, probability and how learning from data works.",
+    "tr": { "title": "Fondasi", "blurb": "Matematika dan NumPy yang menjadi bahan setiap model: vektor, gradien, probabilitas, dan cara belajar dari data bekerja." } },
+  { "id": "supervised", "title": "Supervised learning", "blurb": "Predicting a label from features: linear and logistic models, trees, ensembles, SVMs and how to evaluate them honestly.",
+    "tr": { "title": "Supervised learning", "blurb": "Memprediksi label dari fitur: model linear dan logistik, pohon, ensemble, SVM, dan cara mengevaluasinya dengan jujur." } },
+  { "id": "unsupervised", "title": "Unsupervised learning", "blurb": "Finding structure without labels: clustering, mixtures, dimensionality reduction and anomaly detection.",
+    "tr": { "title": "Unsupervised learning", "blurb": "Menemukan struktur tanpa label: clustering, mixture, reduksi dimensi, dan deteksi anomali." } },
+  { "id": "deep-learning", "title": "Deep learning", "blurb": "Neural networks from a single neuron to Transformers and diffusion models, every layer written by hand.",
+    "tr": { "title": "Deep learning", "blurb": "Jaringan saraf dari satu neuron sampai Transformer dan model diffusion, setiap lapisan ditulis sendiri." } },
+  { "id": "advanced", "title": "Advanced topics", "blurb": "What senior practitioners reach for: Bayesian methods, time series, recommenders, reinforcement learning, graphs, LLMs and ML in production.",
+    "tr": { "title": "Topik lanjutan", "blurb": "Yang dipakai praktisi senior: metode Bayesian, deret waktu, sistem rekomendasi, reinforcement learning, graf, LLM, dan ML di produksi." } }
 ]

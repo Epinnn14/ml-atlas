@@ -5,12 +5,13 @@ export const CODEPEDIA = "https://epinnn14.github.io/codepedia/";
 const BASICS = ["intro", "variables", "operators", "strings", "input-output", "conditionals", "loops", "functions", "collections", "maps-sets", "oop", "interfaces", "errors", "modules", "files", "functional", "memory", "concurrency", "testing", "idioms"];
 const DATA = ["numpy-arrays", "numpy-math", "pandas-dataframes", "pandas-analysis", "matplotlib", "data-project"];
 
-/** codepedia's Python chapter titles, for links from lessons here. */
-export const CHAPTERS: Record<string, string> = {
-  functions: "Functions", collections: "Lists, arrays and tuples", "maps-sets": "Maps, dictionaries and sets", oop: "Classes, structs and objects",
-  strings: "Strings and text", errors: "Errors and exceptions", modules: "Modules and packages", testing: "Testing", files: "Files and data formats",
-  "numpy-arrays": "NumPy arrays", "numpy-math": "Calculating with NumPy", "pandas-dataframes": "pandas: tables of data",
-  "pandas-analysis": "Cleaning and summarising data", matplotlib: "Charts with matplotlib", "data-project": "From data to an answer",
+/** codepedia's Python chapter titles in English and Indonesian, for links from lessons here. */
+export const CHAPTERS: Record<string, [string, string]> = {
+  functions: ["Functions", "Fungsi"], collections: ["Lists, arrays and tuples", "List, array, dan tuple"], "maps-sets": ["Maps, dictionaries and sets", "Map, dictionary, dan set"],
+  oop: ["Classes, structs and objects", "Class, struct, dan objek"], strings: ["Strings and text", "String dan teks"], errors: ["Errors and exceptions", "Error dan exception"],
+  modules: ["Modules and packages", "Modul dan package"], testing: ["Testing", "Pengujian"], files: ["Files and data formats", "File dan format data"],
+  "numpy-arrays": ["NumPy arrays", "Array NumPy"], "numpy-math": ["Calculating with NumPy", "Berhitung dengan NumPy"], "pandas-dataframes": ["pandas: tables of data", "pandas: tabel data"],
+  "pandas-analysis": ["Cleaning and summarising data", "Membersihkan dan merangkum data"], matplotlib: ["Charts with matplotlib", "Grafik dengan matplotlib"], "data-project": ["From data to an answer", "Dari data menjadi jawaban"],
 };
 
 /** The Python each lesson leans on, as codepedia chapters. Lessons not listed use plain NumPy from earlier lessons. */

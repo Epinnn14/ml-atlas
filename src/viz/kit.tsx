@@ -1,6 +1,16 @@
 // Shared parts for the lesson visuals: a figure frame, a plot area with scales and axes, labelled
 // controls, and a seeded random generator so a figure looks the same on every visit.
 import { type ReactNode, useId } from "react";
+import { getLocale } from "../lib/i18n.ts";
+import { VIZ_ID } from "./id.ts";
+
+/** The Indonesian text for an English label or caption, when the site is in Indonesian. */
+export function T(s: string): string {
+  if (getLocale() !== "id") return s;
+  return VIZ_ID[s.replace(/\s+/g, " ").trim()] ?? s;
+}
+/** T for children that are plain text; anything with markup or numbers mixed in stays as it is. */
+const TN = (n: ReactNode): ReactNode => (typeof n === "string" ? T(n) : Array.isArray(n) && n.every((x) => typeof x === "string") ? T(n.join("")) : n);
 
 /** A small fast random generator (mulberry32). Same seed, same numbers. */
 export function rng(seed = 1) {
@@ -31,10 +41,10 @@ export function Figure({ title, caption, children, wide = false }: { title: stri
   return (
     <figure className={`viz${wide ? " wide" : ""}`} aria-labelledby={`${id}-t`}>
       <p className="viz-title" id={`${id}-t`}>
-        <span className="viz-kind" aria-hidden="true">◆</span> {title}
+        <span className="viz-kind" aria-hidden="true">◆</span> {T(title)}
       </p>
       {children}
-      {caption && <figcaption>{caption}</figcaption>}
+      {caption && <figcaption>{TN(caption)}</figcaption>}
     </figure>
   );
 }
@@ -90,12 +100,12 @@ export function Axes({ s, xs = [], ys = [], xl, yl, fx = (v: number) => String(v
       ))}
       {xl && (
         <text className="axis-label" x={W - m.r} y={H - 4} textAnchor="end">
-          {xl}
+          {T(xl)}
         </text>
       )}
       {yl && (
         <text className="axis-label" x={m.l + 4} y={m.t + 10}>
-          {yl}
+          {T(yl)}
         </text>
       )}
     </g>
@@ -110,7 +120,7 @@ export function Svg({ s, label, children, onPointer, className }: { s: Pick<Scal
       viewBox={`0 0 ${s.W} ${s.H}`}
       style={{ maxWidth: s.W * 1.25 }}
       role="img"
-      aria-label={label}
+      aria-label={T(label)}
       onPointerDown={
         onPointer &&
         ((e) => {
@@ -152,7 +162,7 @@ export function Slider({ label, value, min, max, step, onChange, show }: { label
   const id = useId();
   return (
     <div className="viz-slider">
-      <label htmlFor={id}>{label}</label>
+      <label htmlFor={id}>{T(label)}</label>
       <input id={id} type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} />
       <output htmlFor={id}>{show ? show(value) : value}</output>
     </div>
@@ -160,13 +170,13 @@ export function Slider({ label, value, min, max, step, onChange, show }: { label
 }
 
 /** A row of choices, one pressed at a time. */
-export function Choice<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: [T, string][]; onChange: (v: T) => void }) {
+export function Choice<V extends string>({ label, value, options, onChange }: { label: string; value: V; options: [V, string][]; onChange: (v: V) => void }) {
   return (
-    <div className="viz-choice" role="group" aria-label={label}>
-      <span className="viz-choice-label">{label}</span>
+    <div className="viz-choice" role="group" aria-label={T(label)}>
+      <span className="viz-choice-label">{T(label)}</span>
       {options.map(([v, text]) => (
         <button key={v} type="button" aria-pressed={value === v} onClick={() => onChange(v)}>
-          {text}
+          {T(text)}
         </button>
       ))}
     </div>
@@ -180,7 +190,7 @@ export function Controls({ children }: { children: ReactNode }) {
 export function Btn({ children, onClick, primary = false, disabled = false }: { children: ReactNode; onClick: () => void; primary?: boolean; disabled?: boolean }) {
   return (
     <button type="button" className={`btn${primary ? " primary" : ""}`} onClick={onClick} disabled={disabled}>
-      {children}
+      {TN(children)}
     </button>
   );
 }
@@ -197,10 +207,10 @@ export function Readout({ children }: { children: ReactNode }) {
 /** A horizontal bar chart of labelled values in [0, max]. */
 export function Bars({ items, max = 1, f = (v: number) => fmt(v, 2), label }: { items: { label: string; value: number; hi?: boolean }[]; max?: number; f?: (v: number) => string; label: string }) {
   return (
-    <div className="viz-bars" role="img" aria-label={`${label}: ${items.map((i) => `${i.label} ${f(i.value)}`).join(", ")}`}>
+    <div className="viz-bars" role="img" aria-label={`${T(label)}: ${items.map((i) => `${T(i.label)} ${f(i.value)}`).join(", ")}`}>
       {items.map((i) => (
         <div key={i.label} className={`viz-bar${i.hi ? " hi" : ""}`} aria-hidden="true">
-          <span className="viz-bar-label">{i.label}</span>
+          <span className="viz-bar-label">{T(i.label)}</span>
           <span className="viz-bar-track">
             <span style={{ width: `${clamp(Math.abs(i.value) / max, 0, 1) * 100}%` }} className={i.value < 0 ? "neg" : ""} />
           </span>

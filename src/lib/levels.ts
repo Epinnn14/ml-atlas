@@ -2,12 +2,15 @@
 // quizzes and two of its coding exercises. Passing with 100% opens the next level.
 import { LESSONS, loadLesson } from "../content.ts";
 import type { Exercise, Lesson, QuizQuestion } from "./lesson.ts";
+import { tr } from "./i18n.ts";
 
 export interface Stage { n: 1 | 2 | 3; title: string; blurb: string; tracks: string[] }
+const stage = (n: 1 | 2 | 3, title: [string, string], blurb: [string, string], tracks: string[]): Stage =>
+  ({ n, tracks, get title() { return tr(...title); }, get blurb() { return tr(...blurb); } });
 export const STAGES: Stage[] = [
-  { n: 1, title: "Foundations", blurb: "The maths and NumPy everything else is built on.", tracks: ["foundations"] },
-  { n: 2, title: "Classical machine learning", blurb: "Supervised and unsupervised models, and how to evaluate them honestly.", tracks: ["supervised", "unsupervised"] },
-  { n: 3, title: "Deep learning and beyond", blurb: "Neural networks to Transformers and diffusion, then the methods senior practitioners use.", tracks: ["deep-learning", "advanced"] },
+  stage(1, ["Foundations", "Fondasi"], ["The maths and NumPy everything else is built on.", "Matematika dan NumPy yang menjadi dasar semua bagian lain."], ["foundations"]),
+  stage(2, ["Classical machine learning", "Machine learning klasik"], ["Supervised and unsupervised models, and how to evaluate them honestly.", "Model supervised dan unsupervised, serta cara mengevaluasinya dengan jujur."], ["supervised", "unsupervised"]),
+  stage(3, ["Deep learning and beyond", "Deep learning dan selanjutnya"], ["Neural networks to Transformers and diffusion, then the methods senior practitioners use.", "Jaringan saraf sampai Transformer dan diffusion, lalu metode yang dipakai praktisi senior."], ["deep-learning", "advanced"]),
 ];
 export const QUESTIONS = 10;
 export const CODING = 2;

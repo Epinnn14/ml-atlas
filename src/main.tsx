@@ -6,5 +6,12 @@ import "@fontsource-variable/source-code-pro/wght.css";
 import "katex/dist/katex.min.css";
 import "./styles.css";
 import App from "./App.tsx";
+import { useLocale } from "./lib/i18n.ts";
 
-createRoot(document.getElementById("root")!).render(<StrictMode><App /></StrictMode>);
+/** A new language remounts the app, so every text is read again. */
+function Root() {
+  const locale = useLocale();
+  return <App key={locale} />;
+}
+
+createRoot(document.getElementById("root")!).render(<StrictMode><Root /></StrictMode>);

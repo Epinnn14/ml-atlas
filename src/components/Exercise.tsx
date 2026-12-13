@@ -1,5 +1,6 @@
 // One coding exercise: prompt, editor, Run / Check, hints, the solution, and the test report.
 import { useState } from "react";
+import { tr } from "../lib/i18n.ts";
 import type { Exercise as Ex } from "../lib/lesson.ts";
 import { runCode, runTests, stop, usePyStatus, type RunResult, type TestResult } from "../py/runner.ts";
 import { markPassed, markPeeked, saveCode, savedCode, useProgress } from "../lib/progress.ts";
@@ -38,7 +39,7 @@ export default function Exercise({ ex, lesson, n }: { ex: Ex; lesson: string; n:
     }
   };
   const reveal = () => {
-    if (!confirm("Show the solution? It replaces the code in the editor, so copy your attempt first if you want to keep it.")) return;
+    if (!confirm(tr("Show the solution? It replaces the code in the editor, so copy your attempt first if you want to keep it.", "Tampilkan solusi? Solusi menggantikan kode di editor, jadi salin dulu kodemu jika ingin menyimpannya."))) return;
     markPeeked(key);
     edit(ex.solution);
     setReport(null);
@@ -48,36 +49,36 @@ export default function Exercise({ ex, lesson, n }: { ex: Ex; lesson: string; n:
   return (
     <section className={`exercise ${passed ? "passed" : ""}`} aria-labelledby={`ex-${ex.id}`} id={`ex-${ex.id}`}>
       <header className="ex-head">
-        <span className="ex-n">Exercise {n}</span>
+        <span className="ex-n">{tr("Exercise", "Latihan")} {n}</span>
         <h3 id={`ex-${ex.id}`}>{ex.title}</h3>
-        {passed && <span className="pass-tag">Passed</span>}
+        {passed && <span className="pass-tag">{tr("Passed", "Lulus")}</span>}
       </header>
       <Markdown text={ex.prompt} />
-      <Editor value={code} onChange={edit} onSubmit={() => go("test")} label={`Code for exercise: ${ex.title}`}
+      <Editor value={code} onChange={edit} onSubmit={() => go("test")} label={`${tr("Code for exercise", "Kode untuk latihan")}: ${ex.title}`}
               minLines={Math.min(18, Math.max(6, ex.starter.split("\n").length + 1))} />
       <div className="ex-bar">
         <button className="btn primary" onClick={() => go("test")} disabled={!!busy}>
-          {busy === "test" ? "Checking…" : "Check"}<kbd>Ctrl ↵</kbd>
+          {busy === "test" ? tr("Checking…", "Memeriksa…") : tr("Check", "Periksa")}<kbd>Ctrl ↵</kbd>
         </button>
-        <button className="btn" onClick={() => go("run")} disabled={!!busy}>{busy === "run" ? "Running…" : "Run"}</button>
-        {busy && <button className="btn ghost" onClick={stop}>Stop</button>}
+        <button className="btn" onClick={() => go("run")} disabled={!!busy}>{busy === "run" ? tr("Running…", "Menjalankan…") : tr("Run", "Jalankan")}</button>
+        {busy && <button className="btn ghost" onClick={stop}>{tr("Stop", "Hentikan")}</button>}
         <span className="grow" />
         {ex.hints.length > 0 && hints < ex.hints.length && (
-          <button className="btn ghost" onClick={() => setHints(hints + 1)}>{hints === 0 ? "Hint" : "Another hint"}</button>
+          <button className="btn ghost" onClick={() => setHints(hints + 1)}>{hints === 0 ? tr("Hint", "Petunjuk") : tr("Another hint", "Petunjuk lagi")}</button>
         )}
-        <button className="btn ghost" onClick={reveal}>Solution</button>
-        <button className="btn ghost" onClick={() => { if (confirm("Put the starter code back?")) { edit(ex.starter); setReport(null); } }}>Reset</button>
+        <button className="btn ghost" onClick={reveal}>{tr("Solution", "Solusi")}</button>
+        <button className="btn ghost" onClick={() => { if (confirm(tr("Put the starter code back?", "Kembalikan kode awal?"))) { edit(ex.starter); setReport(null); } }}>{tr("Reset", "Ulang")}</button>
       </div>
-      {loading && busy && <p className="muted small">Starting Python in your browser. The first time takes a few seconds.</p>}
+      {loading && busy && <p className="muted small">{tr("Starting Python in your browser. The first time takes a few seconds.", "Menyalakan Python di browsermu. Pertama kali butuh beberapa detik.")}</p>}
       {hints > 0 && (
         <ol className="hints">{ex.hints.slice(0, hints).map((h, i) => <li key={i}><Markdown text={h} inline /></li>)}</ol>
       )}
-      {report && <Report report={report} />}
+      {report && <Report report={report} checks={ex.checks} />}
     </section>
   );
 }
 
-function Report({ report }: { report: Report }) {
+function Report({ report, checks }: { report: Report; checks?: string[] }) {
   if (report.kind === "error") return <div className="report bad" role="status"><pre>{report.message}</pre></div>;
   if (report.kind === "run") return <div className="report" role="status"><Output r={report.r} /></div>;
   const { r } = report;
@@ -85,7 +86,7 @@ function Report({ report }: { report: Report }) {
   const all = !r.error && r.results.length > 0 && ok === r.results.length;
   return (
     <div className={`report ${all ? "good" : "bad"}`} role="status">
-      <p className="verdict">{r.error ? "Your code stopped with an error before the tests ran." : all ? `All ${ok} checks passed.` : `${ok} of ${r.results.length} checks passed.`}</p>
+      <p className="verdict">{r.error ? tr("Your code stopped with an error before the tests ran.", "Kodemu berhenti karena error sebelum tes berjalan.") : all ? tr(`All ${ok} checks passed.`, `Semua ${ok} pemeriksaan lulus.`) : tr(`${ok} of ${r.results.length} checks passed.`, `${ok} dari ${r.results.length} pemeriksaan lulus.`)}</p>
       {r.error && <pre className="err">{r.error}</pre>}
       <ErrorNote message={r.error ?? r.results.find((t) => !t.ok && t.message && /Error|Warning/.test(t.message))?.message} />
       {r.results.length > 0 && (
@@ -93,13 +94,13 @@ function Report({ report }: { report: Report }) {
           {r.results.map((t, i) => (
             <li key={i} className={t.ok ? "ok" : "no"}>
               <span className="mark" aria-hidden="true">{t.ok ? "✓" : "✗"}</span>
-              <span className="sr">{t.ok ? "passed: " : "failed: "}</span>
-              <span>{t.name}{!t.ok && t.message && <pre>{t.message}</pre>}</span>
+              <span className="sr">{t.ok ? tr("passed: ", "lulus: ") : tr("failed: ", "gagal: ")}</span>
+              <span>{checks?.[i] ?? t.name}{!t.ok && t.message && <pre>{t.message === "the check did not hold" ? tr(t.message, "pemeriksaan ini tidak terpenuhi") : t.message}</pre>}</span>
             </li>
           ))}
         </ul>
       )}
-      {r.stdout && <details><summary>Printed output</summary><pre>{r.stdout}</pre></details>}
+      {r.stdout && <details><summary>{tr("Printed output", "Output yang dicetak")}</summary><pre>{r.stdout}</pre></details>}
     </div>
   );
 }
