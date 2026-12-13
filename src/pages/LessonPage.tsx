@@ -10,6 +10,7 @@ import Level from "../components/Level.tsx";
 import Viz from "../components/Viz.tsx";
 import { levelKey, lessonsOfStage, stageOf, stageOpen } from "../lib/levels.ts";
 import { Locked } from "./LevelExam.tsx";
+import PythonLinks from "../components/PythonLinks.tsx";
 
 const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
@@ -45,6 +46,7 @@ export default function LessonPage({ lesson }: { lesson: Lesson }) {
           <h1>{lesson.title}</h1>
           <p className="lede">{lesson.summary}</p>
           <p className="meta"><Level level={lesson.level} /> <span>{lesson.minutes} min</span> <span>{exercises.length} exercises</span></p>
+          <PythonLinks lesson={lesson.id} />
         </header>
         {lesson.blocks.map((b, i) =>
           b.type === "md" ? <Markdown key={i} text={b.text} />

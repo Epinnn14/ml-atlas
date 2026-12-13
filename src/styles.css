@@ -85,6 +85,8 @@ code, pre, kbd { font-family: var(--mono); }
 .top nav a { color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: var(--r-sm); font-weight: 600; font-size: 15.5px; }
 .top nav a:hover { color: var(--ink); background: var(--sunk); }
 .top nav a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0; }
+/* the sister site, set apart from this site's own pages */
+.top nav a.site-jump { margin-left: 6px; padding-left: 14px; border-left: 1px solid var(--rule-strong); border-radius: 0; font-style: italic; font-weight: 500; }
 .icon-btn { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--rule); border-radius: var(--r-sm); background: var(--surface); color: var(--ink); cursor: pointer; }
 .py-badge { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; color: var(--muted); white-space: nowrap; }
 .py-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--rule-strong); }
@@ -405,3 +407,21 @@ polygon.area { fill: var(--accent-soft); stroke: var(--accent); opacity: 0.7; }
 .exam-actions { margin: 18px 0 0; }
 .exam-next { margin-top: 32px; }
 .locked h1 { margin-top: 0; }
+
+/* your path across codepedia and this site */
+.path { margin: 0 0 40px; }
+.path h2 { margin: 0 0 4px; font-size: 1.15rem; }
+.path > p { max-width: 760px; margin: 0 0 14px; }
+.path-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.path-steps li { display: flex; gap: 12px; padding: 14px; border: 1px solid var(--rule-strong); border-radius: var(--r); background: var(--surface); }
+.path-steps li.done { border-color: var(--good); }
+.path-steps p { margin: 0 0 4px; }
+.path-n { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--accent-soft); color: var(--ink); }
+.path-steps li.done .path-n { background: var(--good); color: var(--surface); }
+.path-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.path-where { font-size: 12.5px; color: var(--muted); }
+.py-links { margin: 8px 0 0; }
+.site-foot { max-width: 1180px; margin: 0 auto; padding: 20px 24px 32px; border-top: 1px solid var(--rule); }
+.site-foot p { margin: 0 0 8px; }
+.foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+.linklike { background: none; border: 0; padding: 0; font: inherit; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

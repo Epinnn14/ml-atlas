@@ -8,6 +8,8 @@ import LevelExam from "./pages/LevelExam.tsx";
 import { STAGES } from "./lib/levels.ts";
 import Search from "./components/Search.tsx";
 import { lessonById } from "./content.ts";
+import { CODEPEDIA } from "./lib/codepedia.ts";
+import Footer from "./components/Footer.tsx";
 
 function useRoute(): string[] {
   const read = () => window.location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
@@ -77,6 +79,7 @@ export default function App() {
           <a href="#/" aria-current={page === "" || page === "lesson" ? "page" : undefined}>Curriculum</a>
           <a href="#/formulas" aria-current={page === "formulas" ? "page" : undefined}>Formulas</a>
           <a href="#/playground" aria-current={page === "playground" ? "page" : undefined}>Playground</a>
+          <a className="site-jump" href={CODEPEDIA} aria-label="codepedia: learn Python first">codepedia</a>
         </nav>
         <Search />
         <PyBadge />
@@ -87,6 +90,7 @@ export default function App() {
         </button>
       </header>
       {body}
+      <Footer key={route.join("/")} />
     </>
   );
 }

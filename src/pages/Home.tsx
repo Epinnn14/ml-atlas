@@ -3,6 +3,7 @@ import { exercisesOf, LESSONS, lessonsOf, TOTAL_EXERCISES, TRACKS } from "../con
 import type { Lesson } from "../lib/lesson.ts";
 import { useProgress } from "../lib/progress.ts";
 import Level from "../components/Level.tsx";
+import PathPanel from "../components/PathPanel.tsx";
 import { CODING, levelKey, QUESTIONS, STAGES, stageOpen } from "../lib/levels.ts";
 
 export function lessonState(l: Lesson, p: ReturnType<typeof useProgress>): "done" | "started" | "new" {
@@ -36,6 +37,8 @@ export default function Home() {
           </p>
         </div>
       </section>
+
+      <PathPanel />
 
       <ol className="stages">
         {STAGES.map((st) => {
@@ -99,10 +102,6 @@ export default function Home() {
           );
         })}
       </ol>
-      <footer className="foot small muted">
-        Progress and your code are saved in this browser only. Python runs locally with Pyodide; nothing you type leaves your computer.
-        {" "}<a href="https://github.com/Epinnn14/ml-atlas" target="_blank" rel="noopener">Source on GitHub</a>
-      </footer>
     </main>
   );
 }

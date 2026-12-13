@@ -142,6 +142,29 @@ for (const [label, opts, theme] of [["phone", { viewport: { width: 390, height: 
   await page.context().close();
 }
 
+// 4. codepedia and ml-atlas: the path shows codepedia progress, lessons link to its chapters, one progress file
+{
+  const page = await open("sites", { viewport: { width: 1400, height: 900 } }, "light", false);
+  await page.addInitScript(() => {
+    localStorage.setItem("codepedia:read", JSON.stringify(["python/intro", "python/loops", "python/numpy-arrays"]));
+    localStorage.setItem("codepedia:passed", JSON.stringify(["python/level/beginner"]));
+  });
+  await page.goto(base);
+  await page.locator("section.path").waitFor();
+  const path = await page.locator("section.path").innerText();
+  if (!path.includes("2 of 20 chapters read") || !path.includes("1 of 3 level exams passed") || !path.includes("1 of 6 chapters read")) problems.push(`sites: the path does not show codepedia progress: ${path}`);
+  if ((await page.locator('header.top a.site-jump[href*="codepedia"]').count()) !== 1) problems.push("sites: no link to codepedia in the header");
+  await page.goto(`${base}#/lesson/numpy-essentials`);
+  const links = page.locator(".py-links a[href*='codepedia/#/python/numpy-arrays']");
+  if ((await links.count()) !== 1) problems.push("sites: the NumPy lesson does not link to codepedia's NumPy chapter");
+  if (!(await page.locator(".py-links").innerText()).includes("✓")) problems.push("sites: a chapter read in codepedia is not ticked");
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "save to a file" }).click()]);
+  const file = JSON.parse(await (await import("node:fs")).promises.readFile(await download.path(), "utf8"));
+  if (file.app !== "codepedia+ml-atlas" || !file.data["codepedia:read"] || !file.data["ml-atlas:progress"]) problems.push(`sites: the progress file does not hold both sites: ${Object.keys(file.data)}`);
+  if (!(await page.locator(".site-foot a[href*='issues/new']").count())) problems.push("sites: no report-a-problem link");
+  await page.context().close();
+}
+
 await browser.close();
 server.kill();
 if (problems.length) { console.error(problems.join("\n")); process.exit(1); }

@@ -12,9 +12,11 @@ Python and NumPy run inside your browser, so it also works offline on your own l
 **Open it:** [epinnn14.github.io/ml-atlas](https://epinnn14.github.io/ml-atlas/) ·
 **Offline copy:** [ml-atlas-site.zip](https://github.com/Epinnn14/ml-atlas/releases/latest/download/ml-atlas-site.zip)
 
-**New to programming?** The lessons expect Python up to lists, dictionaries, functions and classes.
-Learn that first on [codepedia](https://epinnn14.github.io/codepedia/), a free self-study course for
-twelve languages that ends with a page leading here.
+**New to programming?** The lessons expect Python up to lists, dictionaries, functions and classes,
+plus a little NumPy. Learn that first on [codepedia](https://epinnn14.github.io/codepedia/), a free
+self-study course: its Python basics and its *Python for data* chapters (NumPy, pandas, matplotlib)
+lead straight here. The two sites work together: the home page shows your path through both, lessons
+link to the codepedia chapter that explains the Python they use, and one progress file holds both.
 
 ![The curriculum](docs/home.png)
 
@@ -46,7 +48,8 @@ Every lesson has the same parts:
 
 There is also a **Playground** for free Python with NumPy and matplotlib (figures are drawn on the
 page), light and dark themes, and search across lessons and formulas. Progress and your code are
-saved in your browser.
+saved in your browser; save them to a file to move to another computer. Every page has a link to
+report a problem.
 
 ## Curriculum
 
