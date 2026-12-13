@@ -41,6 +41,8 @@ When two arrays have different shapes, NumPy compares the shapes from the right.
 
 The last case is the most common bug. To subtract a per-row value, give it shape `(n, 1)` with `v[:, None]` or `keepdims=True`.
 
+<!-- viz: broadcast -->
+
 ## Matrix products
 
 `A @ B` is the matrix product: shapes `(n, k) @ (k, m)` give `(n, m)`. A whole linear model applied to every example is one line:

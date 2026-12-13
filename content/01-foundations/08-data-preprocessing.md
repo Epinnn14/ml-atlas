@@ -21,6 +21,8 @@ $$x' = \frac{x - x_{\min}}{x_{\max} - x_{\min}}$$
 
 Standardisation gives mean 0 and standard deviation 1 and is the default. Min-max squeezes into $[0, 1]$ but a single outlier squashes everything else. Trees and forests do not need scaling at all: they only compare a feature with thresholds.
 
+<!-- viz: scaling -->
+
 ## The golden rule: fit on training data only
 
 $\mu$ and $\sigma$ are **learned** from data, just like model weights. Compute them on the training set, then apply the same numbers to the validation and test sets and to new data in production. If you standardise the whole dataset before splitting, information about the test set leaks into training, and your test score becomes optimistic. This is called **data leakage**, and it is one of the most common reasons a model that looked great fails in practice ([more in production ML](#/lesson/ml-in-production)).

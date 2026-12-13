@@ -43,6 +43,8 @@ $$Q(s, a) \leftarrow Q(s, a) + \alpha\Big[r + \gamma\max_{a'}Q(s', a') - Q(s, a)
 
 The bracket is the **temporal-difference error**: the surprise between what was predicted and what one step of experience suggests. At terminal states the target is just $r$. Q-learning is **off-policy**: it learns the value of the greedy policy while behaving with an exploratory one, usually ε-greedy ([bandits](#/lesson/bandits)). With every state–action pair visited infinitely often and a suitably decaying $\alpha$, it converges to $Q^*$.
 
+<!-- viz: grid-world -->
+
 ## Deep Q-networks
 
 With images or huge state spaces a table is impossible, so a neural network approximates $Q(s, a)$. DQN (2015, Atari games from pixels) made this stable with an **experience replay** buffer (train on random past transitions, breaking correlations) and a slowly updated **target network** for the $\max_{a'}$ term. The overestimation caused by maximising over noisy estimates is reduced by Double DQN. For continuous actions and stochastic policies, [policy gradient methods](#/lesson/policy-gradients) are the alternative.

@@ -44,6 +44,8 @@ $$\hat{\boldsymbol\theta} = \arg\min_{\boldsymbol\theta} \; \frac{1}{n}\sum_{i=1
 
 which is called **empirical risk minimisation**: we minimise the average loss on the data we have, hoping it is close to the loss on all the data we will ever see.
 
+<!-- viz: learning-loop -->
+
 ## Always keep a test set
 
 If you judge a model on the same examples it learned from, a model that memorised everything looks perfect. So before training, put part of the data aside, typically 20%. Train on the rest. Report the score on the held-out part only.

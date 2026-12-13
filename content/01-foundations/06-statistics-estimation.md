@@ -14,6 +14,8 @@ $$\operatorname{Bias}(\hat\theta) = \mathbb E[\hat\theta] - \theta, \qquad \oper
 
 An estimator can be slightly biased and still better overall if it has much lower variance. This trade-off returns, in a different form, in [bias and variance of models](#/lesson/bias-variance).
 
+<!-- viz: sample-means -->
+
 ## Maximum likelihood
 
 The **likelihood** is the probability of the observed data as a function of the parameter, $L(\theta) = \prod_i p(x_i\mid\theta)$ for independent data. Maximum likelihood estimation (MLE) picks the parameter that makes the data most probable. In practice we maximise the log:

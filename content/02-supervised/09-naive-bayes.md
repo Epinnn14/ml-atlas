@@ -41,6 +41,8 @@ $$\theta_{cj} = \frac{N_{cj} + \alpha}{\sum_{j'} N_{cj'} + \alpha V}$$
 
 where $N_{cj}$ is the count of word $j$ in class $c$ and $V$ is the vocabulary size. The log-likelihood of a document is then $\sum_j x_j\log\theta_{cj}$, a linear function of the counts, so multinomial naive Bayes is a linear classifier in disguise. It trains in one pass, works with tiny datasets, and is a strong baseline for spam filtering and topic classification.
 
+<!-- viz: naive-bayes -->
+
 <!-- exercise: gaussian-nb | Gaussian naive Bayes -->
 Complete `GaussianNB`. `fit(X, y)` stores, for each class in `self.classes_` (sorted), the log prior, the per-feature means and the per-feature variances (MLE, plus `var_eps = 1e-9`). `predict_log_joint(X)` returns an `(n, C)` array of $\log P(c) + \sum_j \log\mathcal N(x_j\mid\mu_{cj},\sigma^2_{cj})$. `predict(X)` returns the class with the largest value.
 

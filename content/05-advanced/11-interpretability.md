@@ -41,6 +41,8 @@ where $v(S)$ is the model's expected prediction when only the features in $S$ ar
 
 Exact computation needs $2^{|F|}$ evaluations of $v$. **SHAP** approximates it efficiently: KernelSHAP by weighted regression on sampled subsets, TreeSHAP exactly and fast for tree ensembles.
 
+<!-- viz: contributions -->
+
 ## Pitfalls
 
 - **Explaining the model, not the world.** A feature can be important to the model because it leaks the label or because it is correlated with the true cause. Importance is not causation ([causal inference](#/lesson/causal-inference)).

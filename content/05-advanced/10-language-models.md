@@ -41,6 +41,8 @@ At generation time the model outputs logits for the next token. How you choose f
 <!-- formula: Nucleus (top-p) set -->
 $$V_p = \text{smallest set of top-ranked tokens with } \sum_{x\in V_p}p(x) \ge p$$
 
+<!-- viz: next-token -->
+
 ## Inference: the KV cache
 
 Generating token $t$ needs attention over all previous tokens. Recomputing their keys and values at every step would be quadratic waste, so they are stored in a **KV cache** and each new step only computes the new token's query, key and value. The cache grows linearly with context length and dominates memory for long contexts, which motivates grouped-query attention (several query heads share keys and values) and cache quantisation.

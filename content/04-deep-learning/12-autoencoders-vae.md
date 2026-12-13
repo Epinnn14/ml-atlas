@@ -36,6 +36,8 @@ $$D_{\mathrm{KL}}\big(\mathcal N(\boldsymbol\mu,\operatorname{diag}\boldsymbol\s
 
 Encoders output $\log\sigma^2$ rather than $\sigma$, so the variance is always positive.
 
+<!-- viz: latent -->
+
 ## The reparameterisation trick
 
 The reconstruction term is an expectation over a random $\mathbf z$; we cannot backpropagate through "draw a sample". Rewrite the sample as a deterministic function of the parameters and independent noise:

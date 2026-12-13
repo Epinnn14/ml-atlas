@@ -36,6 +36,8 @@ A matrix $A \in \mathbb{R}^{m \times n}$ maps a vector in $\mathbb{R}^n$ to one 
 - The **identity** $I$ leaves vectors unchanged. The **inverse** $A^{-1}$, when it exists, undoes $A$: $A^{-1}A = I$.
 - The **rank** of $A$ is the number of independent directions it can produce. If the columns of a data matrix are linearly dependent (one feature is the sum of two others), $X^\top X$ is not invertible.
 
+<!-- viz: matrix-2d -->
+
 ## Solving linear systems
 
 Many models end in "find $\mathbf w$ with $A\mathbf w = \mathbf b$". In code, never compute `inv(A) @ b`: it is slower and less accurate. Use `np.linalg.solve(A, b)`, which factorises $A$ instead.

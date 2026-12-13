@@ -9,6 +9,8 @@ summary: When data lie on a curved surface, linear projections fail. Classical M
 
 Images of a face turning its head live in a space of millions of pixels, yet only a few numbers (the angles) really change. Such data lie near a low-dimensional **manifold**: a surface that is curved inside the high-dimensional space. [PCA](#/lesson/pca) finds the best flat subspace, which fails when the surface curls, like a rolled-up "swiss roll" sheet where points far apart along the sheet are close in straight-line distance.
 
+<!-- viz: swiss-roll -->
+
 ## Classical MDS
 
 **Multidimensional scaling** starts from a matrix of pairwise distances $D$ and finds coordinates whose distances match them. For Euclidean distances there is an exact recipe. Square the distances, then **double-centre**:

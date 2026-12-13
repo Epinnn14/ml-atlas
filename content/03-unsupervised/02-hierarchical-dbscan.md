@@ -32,6 +32,8 @@ The algorithm grows clusters by breadth-first search from each unvisited core po
 
 A rule of thumb for $\varepsilon$: plot every point's distance to its `min_samples`-th nearest neighbour, sorted; the knee of that curve is a good radius.
 
+<!-- viz: dbscan -->
+
 ## Which to use
 
 | Method | Shape of clusters | Number of clusters | Outliers |

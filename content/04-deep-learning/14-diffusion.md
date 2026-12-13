@@ -23,6 +23,8 @@ $$\mathbf x_t = \sqrt{\bar\alpha_t}\,\mathbf x_0 + \sqrt{1 - \bar\alpha_t}\;\bol
 
 $\bar\alpha_t$ falls from almost 1 to almost 0: the signal fades and noise takes over, while the total variance stays about 1. The ratio $\bar\alpha_t/(1-\bar\alpha_t)$ is the signal-to-noise ratio at step $t$.
 
+<!-- viz: diffusion -->
+
 ## Training: predict the noise
 
 A network $\boldsymbol\epsilon_\theta(\mathbf x_t, t)$, usually a U-Net or a Transformer, is given the noisy input and the step, and asked to predict the noise that was added. Training is remarkably simple:

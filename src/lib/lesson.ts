@@ -18,7 +18,31 @@ export interface Exercise {
 export interface QuizQuestion { q: string; options: { text: string; correct: boolean }[]; why: string }
 export interface Quiz { type: "quiz"; id: string; questions: QuizQuestion[] }
 export interface Prose { type: "md"; text: string }
-export type Block = Prose | Exercise | Quiz;
+/** An interactive figure or diagram: `<!-- viz: name key=value ... -->` on its own line. */
+export interface Viz { type: "viz"; name: string; params: Record<string, string> }
+export type Block = Prose | Exercise | Quiz | Viz;
+
+const VIZ_RE = /^<!--\s*viz:\s*([\w-]+)((?:\s+[\w-]+=[^\s>]+)*)\s*-->\s*$/gm;
+
+/** Splits a prose block wherever a viz marker stands on its own line. */
+function withViz(text: string): Block[] {
+  const out: Block[] = [];
+  let last = 0;
+  for (const m of text.matchAll(VIZ_RE)) {
+    const before = text.slice(last, m.index).trim();
+    if (before) out.push({ type: "md", text: before });
+    const params: Record<string, string> = {};
+    for (const kv of m[2].trim().split(/\s+/).filter(Boolean)) {
+      const [k, v] = kv.split("=");
+      params[k] = v;
+    }
+    out.push({ type: "viz", name: m[1], params });
+    last = m.index! + m[0].length;
+  }
+  const rest = text.slice(last).trim();
+  if (rest) out.push({ type: "md", text: rest });
+  return out;
+}
 
 export interface Formula { label: string; tex: string; lesson: string }
 export interface Lesson {
@@ -115,13 +139,13 @@ export function parseLesson(src: string, path: string): Lesson {
   let m: RegExpExecArray | null;
   while ((m = re.exec(body))) {
     const before = body.slice(last, m.index).trim();
-    if (before) blocks.push({ type: "md", text: before });
+    if (before) blocks.push(...withViz(before));
     if (m[1]) blocks.push(parseExercise(m[1], m[2], m[3], path));
     else blocks.push(parseQuiz(`${id}-quiz-${++quizN}`, m[4], path));
     last = m.index + m[0].length;
   }
   const rest = body.slice(last).trim();
-  if (rest) blocks.push({ type: "md", text: rest });
+  if (rest) blocks.push(...withViz(rest));
 
   const formulas: Formula[] = [];
   for (const f of body.matchAll(/<!--\s*formula:\s*(.+?)\s*-->\s*\r?\n\s*\$\$([\s\S]+?)\$\$/g)) {

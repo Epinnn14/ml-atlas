@@ -52,6 +52,8 @@ $$p(h \mid e) = \frac{p(e \mid h)\, p(h)}{p(e)} = \frac{p(e \mid h)\, p(h)}{\sum
 
 $p(h)$ is the **prior**, $p(e\mid h)$ the **likelihood**, $p(h\mid e)$ the **posterior**. The classic surprise: a test that is 99% accurate for a disease that 1 in 1000 people have still gives mostly false alarms, because the healthy people vastly outnumber the sick ones.
 
+<!-- viz: bayes-grid -->
+
 ## Working in log space
 
 Probabilities of long sequences are products of many numbers below 1, which underflow to exactly 0 in floating point. Models therefore work with **log probabilities**, which add instead of multiply. The one awkward operation is adding probabilities that are stored as logs, $\log\sum_i e^{a_i}$. Computing $e^{a_i}$ directly overflows or underflows, so subtract the maximum first:

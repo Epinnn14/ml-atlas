@@ -23,6 +23,8 @@ $$Y[i, j] = \sum_{u=0}^{k-1}\sum_{v=0}^{k-1} K[u, v]\; X[i + u,\, j + v] + b$$
 
 Real layers have many input channels (red, green, blue, or the maps of a previous layer) and many output channels. Each output channel has a kernel of shape $C_{\text{in}}\times k\times k$, so the layer has $C_{\text{out}}(C_{\text{in}}k^2 + 1)$ parameters.
 
+<!-- viz: convolution -->
+
 ## Padding and stride
 
 Without padding, a $k\times k$ kernel shrinks the map by $k - 1$. **Padding** adds a border of zeros to keep the size ("same" padding $p = (k-1)/2$ for odd $k$). **Stride** $s$ moves the kernel $s$ pixels at a time, downsampling the output. For input size $n$:

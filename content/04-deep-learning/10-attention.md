@@ -27,6 +27,8 @@ $QK^\top$ is a $T\times T$ matrix of query–key scores. Each row goes through a
 
 **Why divide by $\sqrt{d_k}$?** If query and key entries have unit variance, their dot product has variance $d_k$. Large scores push the softmax into a near one-hot regime where gradients vanish. Dividing by $\sqrt{d_k}$ keeps the scores at unit variance.
 
+<!-- viz: attention -->
+
 ## Masks
 
 - A **causal mask** stops position $i$ from attending to later positions $j > i$, needed when predicting the next token: set those scores to $-\infty$ before the softmax, so their weights become exactly zero.

@@ -42,6 +42,8 @@ $$\nabla_{\mathbf w}\mathcal L = \frac1n X^\top(\mathbf p - \mathbf y), \qquad \
 
 the same shape as for linear regression: features times errors. There is no closed form, so we use [gradient descent](#/lesson/gradient-descent).
 
+<!-- viz: sigmoid-1d -->
+
 ## Numerical care
 
 `1 / (1 + np.exp(-z))` overflows for large negative $z$ (NumPy warns and the result is still fine), and $\log(p)$ fails when $p$ rounds to exactly 0 or 1. Two robust habits:

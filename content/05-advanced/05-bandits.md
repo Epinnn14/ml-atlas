@@ -38,6 +38,8 @@ $$\theta_a \sim \text{Beta}(1 + s_a,\ 1 + f_a), \qquad a_t = \arg\max_a\ \theta_
 
 Each arm is chosen with the probability that it is the best, given the evidence. It explores uncertain arms naturally, matches UCB's guarantees, often does better in practice, and extends easily to delays and batches.
 
+<!-- viz: bandits -->
+
 ## Contextual bandits and beyond
 
 When each round comes with context (the user, the time), a **contextual bandit** learns a model of reward given context and action, for example a [Bayesian linear model](#/lesson/bayesian-regression) per arm with Thompson sampling (LinTS) or a confidence bound (LinUCB). Bandits differ from full [reinforcement learning](#/lesson/q-learning) in one way: actions do not change future states. Compared with a fixed A/B test, a bandit wastes less traffic on losing variants, at the cost of messier statistical inference ([causal inference](#/lesson/causal-inference)).

@@ -41,6 +41,8 @@ where $[\mathbf h, \mathbf x]$ is concatenation. When the forget gate is near 1 
 
 The **GRU** merges the forget and input gates into one update gate and drops the separate cell state. It has fewer parameters and often performs about as well.
 
+<!-- viz: unrolled-rnn -->
+
 ## Where recurrent networks stand
 
 LSTMs dominated speech recognition, translation and language modelling until about 2017. Their weakness is sequential computation: step $t$ must wait for step $t-1$, which wastes parallel hardware. [Attention](#/lesson/attention) and [Transformers](#/lesson/transformer) process all positions at once and connect distant positions directly, so they replaced RNNs for most large-scale sequence tasks. Recurrent ideas live on in efficient modern sequence models (state space models) that combine fast parallel training with constant-memory step-by-step inference.

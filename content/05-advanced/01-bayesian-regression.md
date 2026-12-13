@@ -25,6 +25,8 @@ $$p(\mathbf w\mid X, \mathbf y) = \mathcal N(\mathbf m_N, S_N), \qquad S_N = \bi
 
 Compare with [ridge regression](#/lesson/regularization): the posterior mean $\mathbf m_N = (X^\top X + \tfrac{\alpha}{\beta}I)^{-1}X^\top\mathbf y$ is exactly the ridge solution with $\lambda = \alpha/\beta$. Ridge is the **MAP** estimate; the Bayesian view adds the covariance $S_N$, which says how uncertain each direction of the weights still is. More data makes $X^\top X$ larger and $S_N$ smaller.
 
+<!-- viz: bayes-line -->
+
 ## Predictions with error bars
 
 For a new input $\mathbf x_*$, average the prediction over all plausible weights. The **predictive distribution** is Gaussian too:

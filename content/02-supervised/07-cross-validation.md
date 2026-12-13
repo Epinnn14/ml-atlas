@@ -20,6 +20,8 @@ $$\text{CV}(k) = \frac1k\sum_{j=1}^{k} \text{score}\big(\text{model trained with
 
 Every example is used for validation exactly once and for training $k - 1$ times. The cost is training $k$ models. With $k = n$ it is **leave-one-out**: almost no bias, but expensive and high-variance.
 
+<!-- viz: kfold -->
+
 ## Tuning hyperparameters
 
 Hyperparameters ($\lambda$ in [ridge](#/lesson/regularization), $k$ in [k-NN](#/lesson/knn), tree depth) are chosen by computing the CV score for each candidate and keeping the best, a **grid search**. Then retrain on all the training data with the chosen value.

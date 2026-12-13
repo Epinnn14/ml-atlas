@@ -33,6 +33,8 @@ A 95% confidence interval is roughly $\widehat{\text{ATE}} \pm 1.96\,\text{SE}$.
 
 Without randomisation, a **confounder**, a variable that affects both treatment and outcome, creates spurious association. **Simpson's paradox** is the extreme case: a treatment can look worse overall yet better within every subgroup, because the subgroups differ in size between arms. Causal **graphs** (DAGs) make assumptions explicit: draw arrows for what causes what, and condition on the variables that block the "back-door" paths between treatment and outcome, but never on consequences of the treatment.
 
+<!-- viz: simpson -->
+
 ## Observational data: propensity scores
 
 When an experiment is impossible, we can estimate effects from observational data if we measured all confounders $\mathbf x$ (**no unmeasured confounding**, an assumption that cannot be checked from the data). The **propensity score** $e(\mathbf x) = P(T = 1\mid\mathbf x)$ is the probability of treatment given the confounders, usually fitted with [logistic regression](#/lesson/logistic-regression). **Inverse probability weighting** reweights each unit so the treated and control groups each resemble the whole population:

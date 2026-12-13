@@ -24,6 +24,8 @@ $$\hat y = w_0 + w_1 x + w_2 x^2 + \dots + w_p x^p$$
 
 So we can fit it with ordinary [least squares](#/lesson/linear-regression). The matrix of powers is called a **Vandermonde matrix**. For high degrees, scale $x$ to roughly $[-1, 1]$ first, or the columns differ by many orders of magnitude.
 
+<!-- viz: poly-degree -->
+
 ## The decomposition
 
 Imagine drawing many training sets from the same source and fitting the same kind of model to each. At a fixed input $x$, with true function $f$ and noise variance $\sigma^2$, the expected squared error of the fitted model $\hat f$ splits into three parts:

@@ -34,6 +34,8 @@ $$D_{\mathrm{KL}}(p\,\Vert\,q) = \sum_x p(x)\log\frac{p(x)}{q(x)} = H(p, q) - H(
 
 Properties: $D_{\mathrm{KL}} \ge 0$, it is 0 exactly when $p = q$, and it is **not symmetric**, $D_{\mathrm{KL}}(p\Vert q) \ne D_{\mathrm{KL}}(q\Vert p)$ in general. If $q(x) = 0$ where $p(x) > 0$, it is infinite: the model calls something impossible that does happen. Because $H(p)$ does not depend on the model, minimising cross-entropy and minimising KL to the data distribution are the same thing. KL also appears inside [variational autoencoders](#/lesson/autoencoders-vae) and in fine-tuning language models with a penalty for drifting from the original.
 
+<!-- viz: entropy -->
+
 ## Mutual information
 
 How much does knowing $Y$ reduce uncertainty about $X$? That is the **mutual information**:

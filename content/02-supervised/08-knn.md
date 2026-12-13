@@ -23,6 +23,8 @@ $k$ controls the [bias–variance trade-off](#/lesson/bias-variance) directly:
 
 Pick $k$ by [cross-validation](#/lesson/cross-validation). For two classes, an odd $k$ avoids tied votes.
 
+<!-- viz: knn -->
+
 ## Practical points
 
 - **Scale the features.** Distance adds up squared differences, so a feature measured in thousands dominates. [Standardise](#/lesson/data-preprocessing) first.

@@ -36,6 +36,8 @@ $$\mathbf v_{\text{king}} - \mathbf v_{\text{man}} + \mathbf v_{\text{woman}} \a
 
 Solve an analogy "$a$ is to $b$ as $c$ is to ?" by finding the word whose vector is most cosine-similar to $\mathbf v_b - \mathbf v_a + \mathbf v_c$, excluding $a$, $b$ and $c$ themselves. These regularities are approximate and also encode the biases of the training text (gender and ethnic stereotypes), which is a real concern when embeddings feed decisions.
 
+<!-- viz: embeddings -->
+
 ## Embeddings everywhere
 
 An embedding layer is just a learnable lookup table: a matrix $E$ of shape (vocabulary size, dimension), where token $i$'s vector is row $i$. Multiplying a one-hot vector by $E$ gives the same row, but the lookup is far cheaper. Every [Transformer](#/lesson/transformer) begins with one. The same idea embeds users and items in [recommender systems](#/lesson/recommender-systems), categories with thousands of values in tabular models, and whole sentences or documents for semantic search, where nearest-neighbour lookup over embeddings powers retrieval for [language models](#/lesson/language-models).

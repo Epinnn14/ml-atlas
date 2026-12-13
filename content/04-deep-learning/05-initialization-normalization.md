@@ -23,6 +23,8 @@ $$\text{Xavier (tanh, sigmoid): } \sigma_w^2 = \frac{2}{n_{\text{in}} + n_{\text
 
 He initialisation has the extra factor 2 because ReLU zeroes half of its inputs, halving the second moment. Biases usually start at zero.
 
+<!-- viz: init-depth -->
+
 ## Batch normalisation
 
 Instead of hoping the scale stays right, **normalise** it. Batch norm standardises each feature over the mini-batch, then lets the network rescale it with learned parameters $\gamma$ and $\beta$:

@@ -23,6 +23,8 @@ $$\text{if } y_i(\mathbf w^\top\mathbf x_i + b) \le 0:\quad \mathbf w \leftarrow
 
 After the update, the score of that example moves in the right direction by $\lVert\mathbf x_i\rVert^2 + 1$. It is sub-gradient descent on the loss $\max(0, -y f(\mathbf x))$, a close cousin of the [SVM's hinge loss](#/lesson/svm) without the margin.
 
+<!-- viz: perceptron -->
+
 ## The convergence theorem
 
 If the classes are **linearly separable** with margin $\gamma$ (some unit vector separates them with every point at least $\gamma$ from the boundary) and all points lie within radius $R$, the perceptron makes at most

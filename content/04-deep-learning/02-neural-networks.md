@@ -27,6 +27,8 @@ Without $\phi$, two linear layers collapse into one: $X W_1W_2$ is still linear.
 
 With enough hidden units, a two-layer network can approximate any continuous function on a bounded region (the **universal approximation theorem**). Depth makes many functions far cheaper to represent than width does, which is why practice favours deep networks.
 
+<!-- viz: xor-net -->
+
 ## Backpropagation
 
 Training needs the gradient of the loss with respect to every weight. Backpropagation applies the [chain rule](#/lesson/calculus-gradients) from the loss backwards, reusing intermediate results. For our network with mean cross-entropy over $n$ examples and one-hot labels $Y$:

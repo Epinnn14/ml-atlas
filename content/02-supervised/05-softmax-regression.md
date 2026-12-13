@@ -38,6 +38,8 @@ This exact layer, a linear map followed by softmax and cross-entropy, is the out
 
 Dividing the logits by a temperature $T$ before the softmax controls how peaked the distribution is: $T < 1$ sharpens it towards the top class, $T > 1$ flattens it towards uniform. It is used to [calibrate](#/lesson/calibration-uncertainty) probabilities and to control randomness when sampling text.
 
+<!-- viz: softmax -->
+
 <!-- exercise: softmax | A stable softmax and the cross-entropy -->
 Write `softmax(Z)` that works row by row on a 2-D array of logits without overflow, and `cross_entropy(Z, y)` that returns the mean categorical cross-entropy for integer labels `y`, computed from the logits with the log-sum-exp form.
 

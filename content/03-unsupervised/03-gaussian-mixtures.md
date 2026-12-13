@@ -37,6 +37,8 @@ Each EM iteration never decreases the log-likelihood, so it converges, but to a 
 
 EM is a general recipe for models with hidden variables. Hidden Markov models, topic models and the training of [variational autoencoders](#/lesson/autoencoders-vae) all use the same idea.
 
+<!-- viz: gmm-1d -->
+
 ## Choosing K
 
 The log-likelihood keeps increasing with $K$. Penalise complexity with the **Bayesian information criterion**:

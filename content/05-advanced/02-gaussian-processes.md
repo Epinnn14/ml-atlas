@@ -28,6 +28,8 @@ $$\boldsymbol\mu_* = K_*^\top(K + \sigma_n^2I)^{-1}\mathbf y, \qquad \Sigma_* = 
 
 where $K = k(X, X)$, $K_* = k(X, X_*)$ and $K_{**} = k(X_*, X_*)$. The mean interpolates the data smoothly; the variance is small near observations and returns to the prior $\sigma_f^2$ far from them. Add $\sigma_n^2$ to predict noisy observations rather than the function itself.
 
+<!-- viz: gp -->
+
 ## Computing it stably
 
 Never invert the matrix. Factor $K + \sigma_n^2 I = LL^\top$ with a **Cholesky decomposition** and solve triangular systems:

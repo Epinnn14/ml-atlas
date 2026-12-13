@@ -29,6 +29,8 @@ $$\hat p = \operatorname{softmax}(\mathbf z / T)$$
 
 $T > 1$ softens over-confident predictions. Because dividing by a positive constant never changes which logit is largest, accuracy is untouched; only the confidence moves. Platt scaling (a logistic regression on the score) and isotonic regression (a monotone step function) are the classic alternatives for binary scores.
 
+<!-- viz: reliability -->
+
 ## Two kinds of uncertainty
 
 - **Aleatoric**: noise inherent in the data, such as two identical-looking X-rays with different diagnoses. More data does not reduce it.

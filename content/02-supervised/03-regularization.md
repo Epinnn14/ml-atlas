@@ -28,6 +28,8 @@ $$\hat{\mathbf w}_{\text{ridge}} = (X^\top X + \lambda I)^{-1}X^\top\mathbf y$$
 
 Adding $\lambda I$ makes the matrix invertible even when features are collinear or $d > n$, so ridge is also a cure for unstable weights. It shrinks all weights smoothly towards zero but rarely makes any exactly zero. In Bayesian terms it is the [MAP estimate](#/lesson/statistics-estimation) under a Gaussian prior on the weights ([Bayesian regression](#/lesson/bayesian-regression)).
 
+<!-- viz: ridge-path -->
+
 ## Lasso: the L1 penalty
 
 With $\Omega(\mathbf w) = \lVert\mathbf w\rVert_1 = \sum_j |w_j|$ (here usually written with a factor $\tfrac12$ on the squared error) the solution is **sparse**: many weights become exactly zero, so the lasso also selects features. The reason is geometric: the L1 ball has corners on the axes, and the error contours usually touch it at a corner.

@@ -25,6 +25,8 @@ $$\rho_k = \frac{\sum_{t=k+1}^{n}(y_t - \bar y)(y_{t-k} - \bar y)}{\sum_{t=1}^{n
 
 A plot of $\rho_k$ against $k$ reveals the memory of the series, and peaks at multiples of the seasonal period (lag 7 for daily data with a weekly pattern). A series whose statistical properties do not change over time is **stationary**; differencing ($y_t - y_{t-1}$, or $y_t - y_{t-7}$ for weekly seasonality) often makes a series closer to stationary.
 
+<!-- viz: seasonal -->
+
 ## Autoregressive models
 
 An **AR(p)** model predicts the next value as a linear combination of the last $p$ values:

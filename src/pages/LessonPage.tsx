@@ -7,6 +7,9 @@ import Markdown from "../components/Markdown.tsx";
 import Exercise from "../components/Exercise.tsx";
 import Quiz from "../components/Quiz.tsx";
 import Level from "../components/Level.tsx";
+import Viz from "../components/Viz.tsx";
+import { levelKey, lessonsOfStage, stageOf, stageOpen } from "../lib/levels.ts";
+import { Locked } from "./LevelExam.tsx";
 
 const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
@@ -16,6 +19,9 @@ export default function LessonPage({ lesson }: { lesson: Lesson }) {
   const [prev, next] = neighbours(lesson.id);
   useEffect(() => { visit(lesson.id); document.title = `${lesson.title} · ML Atlas`; return () => { document.title = "ML Atlas"; }; }, [lesson.id, lesson.title]);
 
+  const stage = stageOf(lesson);
+  if (!stageOpen(p.levels, stage.n)) return <Locked stage={stage} />;
+  const lastOfStage = lessonsOfStage(stage).at(-1)?.id === lesson.id;
   let exN = 0;
   const exercises = lesson.blocks.filter((b) => b.type === "exercise");
   return (
@@ -43,7 +49,16 @@ export default function LessonPage({ lesson }: { lesson: Lesson }) {
         {lesson.blocks.map((b, i) =>
           b.type === "md" ? <Markdown key={i} text={b.text} />
           : b.type === "exercise" ? <Exercise key={b.id} ex={b} lesson={lesson.id} n={++exN} />
+          : b.type === "viz" ? <Viz key={`viz-${i}`} name={b.name} params={b.params} />
           : <Quiz key={b.id} quiz={b} />)}
+        <section className={`level-card${p.levels[levelKey(stage.n)] ? " passed" : ""}`} aria-label={`Level ${stage.n} exam`}>
+          <p><strong>Level {stage.n} exam: {stage.title}</strong></p>
+          <p className="small muted">
+            Ten questions from this level's quizzes and two of its exercises; 100% {stage.n < 3 ? `opens Level ${stage.n + 1}` : "completes the course"}.
+            {lastOfStage && !p.levels[levelKey(stage.n)] ? " You have reached the end of this level: this is a good moment." : ""}
+          </p>
+          <a className={`btn${p.levels[levelKey(stage.n)] ? "" : " primary"}`} href={`#/level/${stage.n}`}>{p.levels[levelKey(stage.n)] ? "✓ Passed, take it again" : `Take the Level ${stage.n} exam`}</a>
+        </section>
         <nav className="pager" aria-label="Next and previous lesson">
           {prev ? <a href={`#/lesson/${prev.id}`} className="prev"><span>Previous</span>{prev.title}</a> : <span />}
           {next ? <a href={`#/lesson/${next.id}`} className="next"><span>Next</span>{next.title}</a> : <span />}

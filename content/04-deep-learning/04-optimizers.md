@@ -42,6 +42,8 @@ Defaults: $\beta_1 = 0.9$, $\beta_2 = 0.999$, $\epsilon = 10^{-8}$, $\eta$ aroun
 
 **AdamW** applies weight decay directly to the weights ($\boldsymbol\theta \leftarrow \boldsymbol\theta - \eta\lambda\boldsymbol\theta$) instead of adding it to the gradient, where Adam's scaling would distort it ([regularisation](#/lesson/regularization-dl)).
 
+<!-- viz: optimizers -->
+
 ## Learning-rate schedules
 
 The best learning rate changes during training:

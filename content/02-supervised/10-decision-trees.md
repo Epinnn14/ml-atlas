@@ -32,6 +32,8 @@ With entropy, $\Delta$ is the **information gain**, the [mutual information](#/l
 
 For regression trees, impurity is the variance of the targets in the node and the leaf predicts their mean.
 
+<!-- viz: tree-split -->
+
 ## Growing and stopping
 
 Build recursively: split the root, then split each child the same way. Stop when a node is pure, or a limit is reached. Left unchecked, a tree keeps splitting until every leaf holds one example: zero training error and severe overfitting. Common limits:

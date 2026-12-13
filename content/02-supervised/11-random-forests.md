@@ -33,6 +33,8 @@ Practical properties:
 - Trees are grown deep and not pruned: the averaging handles the variance.
 - Works on raw, unscaled, mixed-type features. A standard strong baseline for tabular data.
 
+<!-- viz: bagging -->
+
 ## Out-of-bag error
 
 Each tree never saw the roughly 37% of examples left out of its bootstrap sample. Predicting each example with only the trees that did not see it gives the **out-of-bag (OOB)** estimate of test error, almost for free and without a separate validation set.

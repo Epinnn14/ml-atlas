@@ -27,6 +27,8 @@ $$d_M(\mathbf x) = \sqrt{(\mathbf x - \boldsymbol\mu)^\top\Sigma^{-1}(\mathbf x 
 
 It measures distance in units of the data's own spread and correlation: a point can be unremarkable in each feature separately and still be anomalous in combination (tall **and** very light). For Gaussian data $d_M^2$ follows a $\chi^2$ distribution with $d$ degrees of freedom, which gives principled thresholds. Clustered normal data call for a [Gaussian mixture](#/lesson/gaussian-mixtures) density instead.
 
+<!-- viz: anomalies -->
+
 ## Isolation forest
 
 An elegant idea: anomalies are **easy to isolate**. Build random trees that split on a random feature at a random value between its minimum and maximum, until each point is alone. Normal points sit in dense regions and need many splits; an anomaly is cut off after a few. The average path length over many trees, normalised, is the anomaly score. It is fast, needs no distances, and handles many features.

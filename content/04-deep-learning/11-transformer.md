@@ -36,6 +36,8 @@ $$\operatorname{FFN}(\mathbf x) = W_2\,\operatorname{GELU}(W_1\mathbf x + \mathb
 
 A useful mental model: the residual stream $\mathbf x$ is a shared working memory; attention moves information between positions, the MLP transforms it in place, and each block reads from and writes back to the stream. Most of the parameters live in the MLPs. Recent models use a gated variant (SwiGLU) and RMSNorm, but the structure is the same.
 
+<!-- viz: transformer-block -->
+
 ## Output
 
 After the last block, a final layer norm and a linear layer (often sharing weights with the input embedding) produce logits over the vocabulary at every position; a [softmax](#/lesson/softmax-regression) gives the next-token distribution. Training uses cross-entropy at **every position at once**: with the causal mask, position $t$ predicts token $t+1$ from tokens $1..t$, so one sequence of length $T$ yields $T$ training examples in a single parallel pass.

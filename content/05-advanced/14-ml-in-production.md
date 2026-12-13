@@ -44,6 +44,8 @@ $$D = \sup_x\big|F_{\text{ref}}(x) - F_{\text{cur}}(x)\big|$$
 
 the largest gap between the two empirical cumulative distribution functions. With large samples even trivial shifts become "significant", so judge drift by its size and by its effect on the business metric, not by p-values alone.
 
+<!-- viz: drift -->
+
 ## Rolling out safely
 
 - **Shadow mode**: the new model receives live traffic and logs predictions without acting on them.

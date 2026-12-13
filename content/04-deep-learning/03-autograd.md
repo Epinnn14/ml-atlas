@@ -36,6 +36,8 @@ The `+=` matters: when a value is used twice (for example $x\cdot x$), the contr
 
 [Backpropagation](#/lesson/neural-networks) in a network is this algorithm applied to a graph whose nodes are whole matrix operations, with local rules such as "the gradient of $XW$ with respect to $W$ is $X^\top\bar Z$".
 
+<!-- viz: comp-graph -->
+
 ## In real frameworks
 
 PyTorch records the graph dynamically as Python runs (define-by-run), then `loss.backward()` walks it. JAX traces a function and transforms it (`grad`, `jit`, `vmap`). The engine below is the same algorithm on scalars.

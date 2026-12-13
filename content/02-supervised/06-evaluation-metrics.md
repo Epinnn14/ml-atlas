@@ -49,6 +49,8 @@ $$\text{AUC} = P\big(\text{score}(\text{random positive}) > \text{score}(\text{r
 
 (ties count as one half). 0.5 is random guessing, 1.0 is a perfect ranking. AUC does not depend on the threshold or on rescaling the scores, which makes it a good summary of ranking quality. With heavy imbalance, the **precision–recall curve** and its average precision are more informative, because the false positive rate stays small even when false positives swamp the true ones.
 
+<!-- viz: threshold -->
+
 ## Regression metrics
 
 <!-- formula: MAE and RMSE -->

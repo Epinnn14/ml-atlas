@@ -26,6 +26,8 @@ For a loss with many directions, the steepest direction (largest curvature) sets
 
 A practical recipe: try learning rates on a log scale (1, 0.1, 0.01, ...), plot the loss against the step, and keep the largest one that still decreases smoothly.
 
+<!-- viz: gd-valley -->
+
 ## Convexity
 
 A function is **convex** if the line segment between any two points of its graph lies above the graph. For convex losses every local minimum is a global minimum, so gradient descent with a small enough step finds the best possible parameters. Linear and logistic regression have convex losses; neural networks do not, which is why their training depends on initialisation and luck in ways linear models do not.

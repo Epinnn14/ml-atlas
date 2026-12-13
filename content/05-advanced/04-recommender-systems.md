@@ -31,6 +31,8 @@ where $\Omega$ is the set of observed pairs. Treating missing entries as zeros w
 
 The learned factors often align with interpretable axes (comedy versus drama, mainstream versus niche) and are item [embeddings](#/lesson/word-embeddings) in all but name.
 
+<!-- viz: matrix-factorization -->
+
 ## Implicit feedback
 
 Most real data is implicit: a click or a purchase, never an explicit dislike. Unobserved does not mean negative, just unknown. Approaches weight observed interactions by confidence and sample unobserved items as weak negatives (as in word2vec's negative sampling), or optimise a ranking loss such as BPR that only requires a seen item to score above an unseen one.

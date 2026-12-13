@@ -41,6 +41,8 @@ For squared error $L = \tfrac12(y - F)^2$ the pseudo-residuals are just the resi
 
 The **learning rate** (shrinkage) $\nu$, around 0.05–0.1, makes each tree count only partly. Smaller $\nu$ needs more trees but generalises better. Unlike random forests, boosting **can** overfit with too many trees, so the number of rounds is chosen by validation with **early stopping**.
 
+<!-- viz: boosting -->
+
 ## What XGBoost, LightGBM and CatBoost add
 
 - A second-order (Newton) step using the curvature of the loss, and explicit L1/L2 penalties on leaf values.

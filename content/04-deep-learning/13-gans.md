@@ -30,6 +30,8 @@ $$\operatorname{JSD}(p\,\Vert\,q) = \tfrac12 D_{\mathrm{KL}}(p\,\Vert\,m) + \tfr
 
 with $V(D^*, G) = -\log 4 + 2\,\operatorname{JSD}(p_{\text{data}}\Vert p_g)$. The global optimum is $p_g = p_{\text{data}}$, where $D^* = \tfrac12$ everywhere: the detective can only guess.
 
+<!-- viz: gan-1d -->
+
 ## The non-saturating loss
 
 Early in training the generator is poor, $D(G(\mathbf z)) \approx 0$, and $\log(1 - D(G(\mathbf z)))$ is nearly flat there: the generator gets almost no gradient. In practice the generator instead **maximises** $\log D(G(\mathbf z))$, the same fixed point with strong gradients when it is losing:

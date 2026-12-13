@@ -25,6 +25,8 @@ $$\nabla f(\mathbf w) = \left(\frac{\partial f}{\partial w_1}, \dots, \frac{\par
 
 The gradient points in the direction in which $f$ increases fastest, and its length is that rate. So $-\nabla f$ is the steepest way down, which is the whole idea of [gradient descent](#/lesson/gradient-descent).
 
+<!-- viz: gradient-field -->
+
 ## The chain rule
 
 Models are compositions: a linear map, then a non-linearity, then a loss. The chain rule says how slopes multiply through a composition:

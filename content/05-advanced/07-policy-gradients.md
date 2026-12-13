@@ -29,6 +29,8 @@ $$A(s_t, a_t) = G_t - V(s_t)$$
 
 "Was this action better or worse than what I usually get from here?" **Actor–critic** methods train a second network, the critic, to estimate $V$, and use it both as the baseline and to bootstrap returns. Generalised advantage estimation (GAE) blends multi-step returns to trade bias against variance.
 
+<!-- viz: policy-gradient -->
+
 ## PPO
 
 Large policy updates are destructive: one bad step can collapse performance, and the data collected under the old policy no longer describes the new one. **Proximal policy optimisation** limits how far the policy can move per update. With the probability ratio $\rho_t = \pi_\theta(a_t\mid s_t)/\pi_{\theta_{\text{old}}}(a_t\mid s_t)$ it maximises

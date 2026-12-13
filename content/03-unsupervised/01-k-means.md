@@ -24,6 +24,8 @@ $$\boldsymbol\mu_c = \frac{1}{|C_c|}\sum_{i\in C_c}\mathbf x_i$$
 
 Each step can only lower $J$: the assignment step picks the closest centre for every point, and the mean is the point that minimises the sum of squared distances to a group. Since there are finitely many ways to assign points, the algorithm stops after a finite number of steps. But it stops at a **local** minimum, which depends on the starting centres.
 
+<!-- viz: kmeans -->
+
 ## k-means++
 
 Bad starts (two centres in one real cluster, none in another) give bad results. **k-means++** spreads the initial centres out:

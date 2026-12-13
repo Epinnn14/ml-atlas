@@ -1,7 +1,11 @@
 // Fails the build on broken lessons: bad front matter, unknown track, duplicate ids,
 // TeX that KaTeX cannot render, links to lessons that do not exist.
 import katex from "katex";
+import { readFileSync } from "node:fs";
 import { loadLessons } from "./load-lessons.mjs";
+
+// the visual names are the keys of the table in src/viz/index.ts
+const VIZ = new Set([...readFileSync(new URL("../src/viz/index.ts", import.meta.url), "utf8").matchAll(/^\s+"([\w-]+)": \[/gm)].map((m) => m[1]));
 
 const { tracks, lessons } = loadLessons();
 const problems = [];
@@ -19,7 +23,11 @@ for (const l of lessons) {
   }
   if (!l.blocks.some((b) => b.type === "exercise")) problems.push(`${l.path}: no exercise`);
   if (!l.blocks.some((b) => b.type === "quiz")) problems.push(`${l.path}: no quiz`);
-  const text = l.blocks.map((b) => b.type === "md" ? b.text : b.type === "exercise" ? b.prompt + " " + b.hints.join(" ") : b.questions.map((q) => [q.q, q.why, ...q.options.map((o) => o.text)].join(" ")).join(" ")).join("\n")
+  // every lesson has at least one visual, and every visual exists
+  const viz = l.blocks.filter((b) => b.type === "viz");
+  if (!viz.length) problems.push(`${l.path}: no visual (<!-- viz: name -->)`);
+  for (const v of viz) if (!VIZ.has(v.name)) problems.push(`${l.path}: unknown visual "${v.name}"`);
+  const text = l.blocks.filter((b) => b.type !== "viz").map((b) => b.type === "md" ? b.text : b.type === "exercise" ? b.prompt + " " + b.hints.join(" ") : b.questions.map((q) => [q.q, q.why, ...q.options.map((o) => o.text)].join(" ")).join(" ")).join("\n")
     .replace(/^~~~[\s\S]*?^~~~$/gm, "").replace(/^```[\s\S]*?^```$/gm, "").replace(/`[^`\n]*`/g, "");
   for (const m of text.matchAll(/\$\$([\s\S]+?)\$\$|(?<!\\)\$((?:\\\$|[^$\n])+?)\$/g)) {
     const src = m[1] ?? m[2];
@@ -31,4 +39,5 @@ for (const l of lessons) {
 if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
 const ex = lessons.reduce((n, l) => n + l.blocks.filter((b) => b.type === "exercise").length, 0);
 const qs = lessons.reduce((n, l) => n + l.blocks.filter((b) => b.type === "quiz").reduce((k, q) => k + q.questions.length, 0), 0);
-console.log(`content ok: ${lessons.length} lessons, ${ex} exercises, ${qs} quiz questions, ${lessons.reduce((n, l) => n + l.formulas.length, 0)} formulas`);
+const vz = lessons.reduce((n, l) => n + l.blocks.filter((b) => b.type === "viz").length, 0);
+console.log(`content ok: ${lessons.length} lessons, ${vz} visuals, ${ex} exercises, ${qs} quiz questions, ${lessons.reduce((n, l) => n + l.formulas.length, 0)} formulas`);

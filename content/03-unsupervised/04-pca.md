@@ -20,6 +20,8 @@ $$S = \frac{1}{n-1}X_c^\top X_c$$
 
 Maximising $\mathbf v^\top S\mathbf v$ subject to $\lVert\mathbf v\rVert = 1$ (with a Lagrange multiplier) gives $S\mathbf v = \lambda\mathbf v$: the best direction is the top [eigenvector](#/lesson/linear-algebra) of $S$, and the variance along it is the eigenvalue $\lambda$. The second component is the best direction orthogonal to the first, and so on: the components are the eigenvectors of $S$ sorted by eigenvalue.
 
+<!-- viz: pca -->
+
 ## Through the SVD
 
 In practice PCA is computed from the **singular value decomposition** of the centred data, which is more accurate than forming $S$:

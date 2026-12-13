@@ -30,6 +30,8 @@ $$X^\top X\,\hat{\mathbf w} = X^\top\mathbf y \quad\Longrightarrow\quad \hat{\ma
 
 The loss is convex, so this is the global minimum. Solve it with `np.linalg.solve(X.T @ X, X.T @ y)`, or better `np.linalg.lstsq(X, y)`, which also copes when $X^\top X$ is singular.
 
+<!-- viz: least-squares -->
+
 ## The geometry
 
 The predictions $X\hat{\mathbf w}$ are the point in the space spanned by the feature columns that is closest to $\mathbf y$, the orthogonal [projection](#/lesson/linear-algebra). The residual $\mathbf y - X\hat{\mathbf w}$ is orthogonal to every column of $X$, which is just the normal equation read differently: $X^\top(\mathbf y - X\hat{\mathbf w}) = \mathbf 0$. With an intercept column, this means the residuals sum to zero.

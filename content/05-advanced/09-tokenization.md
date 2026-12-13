@@ -28,6 +28,8 @@ BPE builds the vocabulary bottom-up from a training corpus:
 
 The ordered list of merges *is* the tokeniser. To encode new text, split it into characters and apply the learned merges in the order they were learned. Byte-level BPE (GPT-2 onwards) starts from the 256 byte values, so every possible string, in any language or with emoji, is representable with no "unknown" token. WordPiece (BERT) and the Unigram method (SentencePiece) are close relatives that choose merges or pieces by likelihood instead of raw counts.
 
+<!-- viz: bpe -->
+
 ## The number of tokens matters
 
 - **Cost and context**: models are billed and limited per token. A language underrepresented in the tokeniser's training data needs several times more tokens for the same sentence, making it slower, more expensive and giving it less effective context.

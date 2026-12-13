@@ -22,6 +22,8 @@ $$\mathbf h_i^{(l+1)} = \phi\Big(\mathbf h_i^{(l)},\ \bigoplus_{j\in\mathcal N(i
 
 where $\bigoplus$ is a permutation-invariant aggregation such as sum, mean or max. After $L$ layers each node has information from its $L$-hop neighbourhood. For graph-level tasks, pool all node representations (sum or mean) into one vector.
 
+<!-- viz: message-passing -->
+
 ## The graph convolutional network
 
 The GCN layer is the simplest instance: average over the neighbourhood (including the node itself) with a symmetric normalisation, then apply a shared linear map and a non-linearity:

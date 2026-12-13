@@ -29,6 +29,8 @@ $$\mathbf h_{\text{train}} = \frac{\mathbf m\odot\mathbf h}{1 - p}, \quad m_j\si
 
 The expected value of each unit is then the same in both modes. Typical $p$: 0.1 in Transformers, 0.5 in older fully connected nets.
 
+<!-- viz: dropout -->
+
 ## Early stopping
 
 Track validation loss every epoch and keep the weights from the best epoch. Stop when it has not improved for a number of epochs called the **patience**. Early stopping limits how far the weights travel from their small initial values, an effect similar to L2 regularisation, and it is nearly free.

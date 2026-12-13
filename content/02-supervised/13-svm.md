@@ -14,6 +14,8 @@ With labels $y_i\in\{-1, +1\}$ and classifier $f(\mathbf x) = \mathbf w^\top\mat
 <!-- formula: Hard-margin SVM -->
 $$\min_{\mathbf w, b}\ \tfrac12\lVert\mathbf w\rVert^2 \quad\text{s.t.}\quad y_i(\mathbf w^\top\mathbf x_i + b) \ge 1\ \ \forall i$$
 
+<!-- viz: svm-margin -->
+
 ## Soft margins and the hinge loss
 
 Real data overlap, so we allow violations and pay for them. The **hinge loss** is zero for points safely on the right side ($y f \ge 1$) and grows linearly otherwise:
