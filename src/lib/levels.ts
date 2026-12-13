@@ -1,6 +1,6 @@
 // The course in three levels. Each level ends with an exam: ten questions drawn from its lessons'
 // quizzes and two of its coding exercises. Passing with 100% opens the next level.
-import { LESSONS } from "../content.ts";
+import { LESSONS, loadLesson } from "../content.ts";
 import type { Exercise, Lesson, QuizQuestion } from "./lesson.ts";
 
 export interface Stage { n: 1 | 2 | 3; title: string; blurb: string; tracks: string[] }
@@ -12,7 +12,7 @@ export const STAGES: Stage[] = [
 export const QUESTIONS = 10;
 export const CODING = 2;
 
-export const stageOf = (l: Lesson): Stage => STAGES.find((s) => s.tracks.includes(l.track)) ?? STAGES[0];
+export const stageOf = (l: { track: string }): Stage => STAGES.find((s) => s.tracks.includes(l.track)) ?? STAGES[0];
 export const lessonsOfStage = (s: Stage) => LESSONS.filter((l) => s.tracks.includes(l.track));
 export const levelKey = (n: number) => `level-${n}`;
 /** Level 1 is always open; every next level opens when the exam before it is passed. */
@@ -20,10 +20,11 @@ export const stageOpen = (passed: Record<string, number>, n: number) => n <= 1 |
 
 export interface PoolQuestion { key: string; lesson: Lesson; q: QuizQuestion }
 export interface PoolExercise { key: string; lesson: Lesson; ex: Exercise }
-export function pool(s: Stage): { questions: PoolQuestion[]; exercises: PoolExercise[] } {
+/** Every quiz question and exercise of a level; loads the level's lessons. */
+export async function loadPool(s: Stage): Promise<{ questions: PoolQuestion[]; exercises: PoolExercise[] }> {
   const questions: PoolQuestion[] = [];
   const exercises: PoolExercise[] = [];
-  for (const l of lessonsOfStage(s))
+  for (const l of await Promise.all(lessonsOfStage(s).map((m) => loadLesson(m.id))))
     for (const b of l.blocks) {
       if (b.type === "quiz") b.questions.forEach((q, i) => questions.push({ key: `${b.id}/${i}`, lesson: l, q }));
       if (b.type === "exercise") exercises.push({ key: `${l.id}/${b.id}`, lesson: l, ex: b });

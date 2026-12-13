@@ -42,6 +42,7 @@ for (const [label, opts, theme] of [["phone", { viewport: { width: 390, height: 
   await overflow(page, label, "home");
   await page.screenshot({ path: `${out}/${label}-home.png`, fullPage: label === "desktop" });
   for (const l of lessons) {
+    if (process.env.E2E_VERBOSE) console.log(label, l.id);
     await page.goto(`${base}#/lesson/${l.id}`);
     try { await page.getByRole("heading", { level: 1, name: l.title }).waitFor({ timeout: 10000 }); }
     catch { problems.push(`${label}: lesson ${l.id} did not render`); continue; }
@@ -117,7 +118,7 @@ for (const [label, opts, theme] of [["phone", { viewport: { width: 390, height: 
   const page = await open("levels", { viewport: { width: 1400, height: 900 } }, "light", false);
   const l2 = lessons.find((l) => l.track === "supervised");
   await page.goto(`${base}#/lesson/${l2.id}`);
-  if (!(await page.getByRole("heading", { name: /Level 2 is locked/ }).count())) problems.push("levels: a Level 2 lesson opens before the Level 1 exam");
+  await page.getByRole("heading", { name: /Level 2 is locked/ }).waitFor({ timeout: 10000 }).catch(() => problems.push("levels: a Level 2 lesson opens before the Level 1 exam"));
   await page.goto(`${base}#/level/1`);
   await page.getByRole("heading", { name: /Level 1 exam/ }).waitFor();
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("ml-atlas:exam:1")));
@@ -155,6 +156,7 @@ for (const [label, opts, theme] of [["phone", { viewport: { width: 390, height: 
   if (!path.includes("2 of 20 chapters read") || !path.includes("1 of 3 level exams passed") || !path.includes("1 of 6 chapters read")) problems.push(`sites: the path does not show codepedia progress: ${path}`);
   if ((await page.locator('header.top a.site-jump[href*="codepedia"]').count()) !== 1) problems.push("sites: no link to codepedia in the header");
   await page.goto(`${base}#/lesson/numpy-essentials`);
+  await page.locator(".py-links").waitFor({ timeout: 10000 }).catch(() => {});
   const links = page.locator(".py-links a[href*='codepedia/#/python/numpy-arrays']");
   if ((await links.count()) !== 1) problems.push("sites: the NumPy lesson does not link to codepedia's NumPy chapter");
   if (!(await page.locator(".py-links").innerText()).includes("✓")) problems.push("sites: a chapter read in codepedia is not ticked");
@@ -162,6 +164,43 @@ for (const [label, opts, theme] of [["phone", { viewport: { width: 390, height: 
   const file = JSON.parse(await (await import("node:fs")).promises.readFile(await download.path(), "utf8"));
   if (file.app !== "codepedia+ml-atlas" || !file.data["codepedia:read"] || !file.data["ml-atlas:progress"]) problems.push(`sites: the progress file does not hold both sites: ${Object.keys(file.data)}`);
   if (!(await page.locator(".site-foot a[href*='issues/new']").count())) problems.push("sites: no report-a-problem link");
+  await page.context().close();
+}
+
+// 5. a mini project, the review of missed questions, and a friendly note under a NumPy error
+{
+  const page = await open("extras", { viewport: { width: 1400, height: 900 } }, "light", false);
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("ml-atlas:progress")) localStorage.setItem("ml-atlas:progress", JSON.stringify({ review: { "what-is-ml-quiz-1/0": { due: 1, box: 0 } } }));
+  });
+  await page.goto(base);
+  await page.locator(".project-card").first().waitFor();
+  if ((await page.locator(".project-card").count()) !== 3) problems.push("projects: the home page does not show one mini project per level");
+  if (!(await page.locator(".review-due").innerText()).includes("1 question to review")) problems.push("review: the home page does not show the question due");
+  await page.locator(".project-card a.btn").first().click();
+  await page.locator("section.exercise").first().waitFor({ timeout: 15000 });
+  if ((await page.locator("section.exercise").count()) !== 3) problems.push("projects: project 1 does not show three steps");
+  const step = page.locator("section.exercise").first();
+  await step.getByRole("button", { name: "Solution" }).click();
+  await step.getByRole("button", { name: /^Check/ }).click();
+  await step.getByText(/All \d+ checks passed\./).waitFor({ timeout: 90000 }).catch(() => problems.push("projects: the solution of step 1 does not pass"));
+  if (!(await page.locator(".meta").innerText()).includes("1 of 3 steps passed")) problems.push("projects: a passed step is not counted");
+  await page.screenshot({ path: `${out}/project.png` });
+
+  await page.goto(`${base}#/review`);
+  const q = page.locator("fieldset.question").first();
+  await q.waitFor({ timeout: 15000 });
+  await q.locator("label.option").first().click();
+  await q.locator(".why").waitFor({ timeout: 5000 }).catch(() => problems.push("review: no explanation after answering"));
+  const box = await page.evaluate(() => JSON.parse(localStorage.getItem("ml-atlas:progress")).review["what-is-ml-quiz-1/0"]);
+  if (!box || box.due < Date.now()) problems.push(`review: an answered question is still due: ${JSON.stringify(box)}`);
+
+  await page.goto(`${base}#/playground`);
+  await page.locator(".cm-content").click();
+  await page.keyboard.press("ControlOrMeta+a");
+  await page.keyboard.insertText("import numpy as np\nnp.ones((2, 3)) + np.ones(2)\n");
+  await page.getByRole("button", { name: /^Run/ }).click();
+  await page.locator(".err-note").waitFor({ timeout: 90000 }).catch(() => problems.push("errors: no plain-language note under a broadcasting error"));
   await page.context().close();
 }
 

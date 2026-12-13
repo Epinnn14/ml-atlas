@@ -1,12 +1,12 @@
 // The curriculum: every track and lesson, with what this learner has finished.
-import { exercisesOf, LESSONS, lessonsOf, TOTAL_EXERCISES, TRACKS } from "../content.ts";
-import type { Lesson } from "../lib/lesson.ts";
-import { useProgress } from "../lib/progress.ts";
+import { exercisesOf, LESSONS, lessonsOf, PROJECTS, projectKey, TOTAL_EXERCISES, TRACKS } from "../content.ts";
+import type { LessonMeta } from "../content.ts";
+import { dueReviews, useProgress } from "../lib/progress.ts";
 import Level from "../components/Level.tsx";
 import PathPanel from "../components/PathPanel.tsx";
 import { CODING, levelKey, QUESTIONS, STAGES, stageOpen } from "../lib/levels.ts";
 
-export function lessonState(l: Lesson, p: ReturnType<typeof useProgress>): "done" | "started" | "new" {
+export function lessonState(l: LessonMeta, p: ReturnType<typeof useProgress>): "done" | "started" | "new" {
   const ex = exercisesOf(l);
   if (ex.length && ex.every((e) => p.passed[`${l.id}/${e.id}`])) return "done";
   return p.visited[l.id] ? "started" : "new";
@@ -14,10 +14,11 @@ export function lessonState(l: Lesson, p: ReturnType<typeof useProgress>): "done
 
 export default function Home() {
   const p = useProgress();
-  const passed = Object.keys(p.passed).length;
+  const passed = Object.keys(p.passed).filter((k) => !k.startsWith("project-")).length;
   const last = Object.entries(p.visited).sort((a, b) => b[1] - a[1])[0]?.[0];
   const resume = LESSONS.find((l) => l.id === last);
   const minutes = LESSONS.reduce((n, l) => n + l.minutes, 0);
+  const due = dueReviews(p).length;
 
   return (
     <main id="main" tabIndex={-1} className="page home">
@@ -36,6 +37,12 @@ export default function Home() {
             {passed} of {TOTAL_EXERCISES} exercises passed · about {Math.round(minutes / 60)} hours in total
           </p>
         </div>
+        {due > 0 && (
+          <p className="review-due">
+            <strong>{due} question{due === 1 ? "" : "s"} to review.</strong> You missed {due === 1 ? "it" : "them"} in a lesson; a quick second try makes it stick.{" "}
+            <a className="btn" href="#/review">Review now</a>
+          </p>
+        )}
       </section>
 
       <PathPanel />
@@ -92,6 +99,7 @@ export default function Home() {
               );
             })}
                 </ol>
+            <ProjectCard n={st.n} open={open} />
             <div className={`level-card${done ? " passed" : ""}`}>
               <p><strong>Level {st.n} exam</strong> <span className="small muted">· {QUESTIONS} questions and {CODING} exercises from this level, pass with 100%</span></p>
               {open
@@ -103,5 +111,23 @@ export default function Home() {
         })}
       </ol>
     </main>
+  );
+}
+
+function ProjectCard({ n, open }: { n: number; open: boolean }) {
+  const p = useProgress();
+  const pr = PROJECTS.find((x) => x.stage === n);
+  if (!pr) return null;
+  const done = pr.exercises.filter((e) => p.passed[`${projectKey(pr)}/${e.id}`]).length;
+  const all = done === pr.exercises.length;
+  return (
+    <div className={`project-card${all ? " passed" : ""}`}>
+      <p>
+        <strong>{pr.title}</strong>{all && <span className="tick"> ✓</span>}
+        <span className="small muted"> · {pr.summary}</span>
+      </p>
+      <p className="small muted">{pr.exercises.length} steps · {pr.minutes} min{done > 0 && !all ? ` · ${done} of ${pr.exercises.length} passed` : ""}</p>
+      {open && <a className="btn" href={`#/project/${n}`}>{all ? "Open the project" : done ? "Continue the project" : "Start the project"}</a>}
+    </div>
   );
 }

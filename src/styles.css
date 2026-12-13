@@ -425,3 +425,8 @@ polygon.area { fill: var(--accent-soft); stroke: var(--accent); opacity: 0.7; }
 .site-foot p { margin: 0 0 8px; }
 .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 .linklike { background: none; border: 0; padding: 0; font: inherit; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.err-note { margin: 8px 0 0; padding: 10px 12px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: var(--r-sm); font-size: 15px; }
+.review-due { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 18px 0 0; padding: 12px 14px; border: 1px solid var(--rule-strong); border-left: 3px solid var(--accent); border-radius: var(--r-sm); background: var(--surface); }
+.project-card { margin: 18px 0 0; padding: 14px 16px; border: 1px dashed var(--rule-strong); border-radius: var(--r); background: var(--surface); }
+.project-card p { margin: 0 0 6px; }
+.project-card.passed { border-color: var(--good); border-style: solid; }

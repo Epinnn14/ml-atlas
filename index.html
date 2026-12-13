@@ -5,10 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Learn machine learning from first principles: lessons, formulas, quizzes and Python exercises with tests that run in your browser." />
     <meta name="theme-color" content="#f6f4ee" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f5aa6'/%3E%3Cpath d='M6 22c4-1 6-9 10-9s6 6 10 5' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='13' r='2.4' fill='white'/%3E%3C/svg%3E" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
     <title>ML Atlas</title>
     <script>
       try { const t = localStorage.getItem("ml-atlas:theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
+      // a copy of the site and of Python for offline use (not in development, where files change)
+      if ("%PROD%" === "true" && "serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
     </script>
   </head>
   <body>

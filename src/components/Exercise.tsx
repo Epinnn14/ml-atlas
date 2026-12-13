@@ -6,6 +6,7 @@ import { markPassed, markPeeked, saveCode, savedCode, useProgress } from "../lib
 import Editor from "./Editor.tsx";
 import Markdown from "./Markdown.tsx";
 import { Output } from "./Output.tsx";
+import ErrorNote from "./ErrorNote.tsx";
 
 type Report = { kind: "run"; r: RunResult } | { kind: "test"; r: TestResult } | { kind: "error"; message: string };
 
@@ -86,6 +87,7 @@ function Report({ report }: { report: Report }) {
     <div className={`report ${all ? "good" : "bad"}`} role="status">
       <p className="verdict">{r.error ? "Your code stopped with an error before the tests ran." : all ? `All ${ok} checks passed.` : `${ok} of ${r.results.length} checks passed.`}</p>
       {r.error && <pre className="err">{r.error}</pre>}
+      <ErrorNote message={r.error ?? r.results.find((t) => !t.ok && t.message && /Error|Warning/.test(t.message))?.message} />
       {r.results.length > 0 && (
         <ul className="tests">
           {r.results.map((t, i) => (

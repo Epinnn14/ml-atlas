@@ -5,13 +5,13 @@
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { loadPyodide } from "pyodide";
-import { loadLessons } from "./load-lessons.mjs";
+import { loadLessons, loadProjects } from "./load-lessons.mjs";
 
 const root = process.cwd();
 const pkg = join(root, "public", "pyodide") + "/";
 if (!existsSync(pkg + "offline.json")) { console.error("Run `npm run offline` first so the packages are local."); process.exit(1); }
 const only = process.argv.slice(2);
-const { lessons } = loadLessons(root);
+const lessons = [...loadLessons(root).lessons, ...loadProjects(root)];
 const py = await loadPyodide({ packageBaseUrl: pkg });
 await py.loadPackage(["numpy", "matplotlib"], { messageCallback: () => {} });
 py.runPython(readFileSync(join(root, "src", "py", "harness.py"), "utf8"));

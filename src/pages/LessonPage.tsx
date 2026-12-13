@@ -1,6 +1,6 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import type { Lesson } from "../lib/lesson.ts";
-import { lessonsOf, neighbours, TRACKS } from "../content.ts";
+import { type LessonMeta, lessonsOf, loadLesson, neighbours, TRACKS } from "../content.ts";
 import { useProgress, visit } from "../lib/progress.ts";
 import { lessonState } from "./Home.tsx";
 import Markdown from "../components/Markdown.tsx";
@@ -14,14 +14,31 @@ import PythonLinks from "../components/PythonLinks.tsx";
 
 const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
-export default function LessonPage({ lesson }: { lesson: Lesson }) {
+export default function LessonRoute({ meta }: { meta: LessonMeta }) {
+  const p = useProgress();
+  const [lesson, setLesson] = useState<Lesson | null>(null);
+  const [failed, setFailed] = useState(false);
+  const stage = stageOf(meta);
+  const open = stageOpen(p.levels, stage.n);
+  useEffect(() => { if (open) loadLesson(meta.id).then(setLesson, () => setFailed(true)); }, [meta.id, open]);
+  useEffect(() => { document.title = `${meta.title} · ML Atlas`; return () => { document.title = "ML Atlas"; }; }, [meta.title]);
+  if (!open) return <Locked stage={stage} />;
+  if (!lesson) return (
+    <main id="main" className="page narrow">
+      <h1>{meta.title}</h1>
+      <p className="muted" role="status">{failed ? "This lesson could not be loaded. Check your connection and reload the page." : "Loading the lesson…"}</p>
+    </main>
+  );
+  return <LessonPage lesson={lesson} />;
+}
+
+function LessonPage({ lesson }: { lesson: Lesson }) {
   const p = useProgress();
   const track = TRACKS.find((t) => t.id === lesson.track)!;
   const [prev, next] = neighbours(lesson.id);
-  useEffect(() => { visit(lesson.id); document.title = `${lesson.title} · ML Atlas`; return () => { document.title = "ML Atlas"; }; }, [lesson.id, lesson.title]);
+  useEffect(() => { visit(lesson.id); }, [lesson.id]);
 
   const stage = stageOf(lesson);
-  if (!stageOpen(p.levels, stage.n)) return <Locked stage={stage} />;
   const lastOfStage = lessonsOfStage(stage).at(-1)?.id === lesson.id;
   let exN = 0;
   const exercises = lesson.blocks.filter((b) => b.type === "exercise");

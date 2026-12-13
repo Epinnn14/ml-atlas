@@ -48,8 +48,11 @@ Every lesson has the same parts:
 
 There is also a **Playground** for free Python with NumPy and matplotlib (figures are drawn on the
 page), light and dark themes, and search across lessons and formulas. Progress and your code are
-saved in your browser; save them to a file to move to another computer. Every page has a link to
-report a problem.
+saved in your browser; save them to a file to move to another computer. Quiz questions you get
+wrong come back for **review** a day later, then after 3 and 7 days. When your code stops with a
+common NumPy error (shapes that do not broadcast, a matrix product that does not fit), a short note
+under the message says what it usually means. You can **install** the site like an app, and after
+the first visit it works offline. Every page has a link to report a problem.
 
 ## Curriculum
 
@@ -58,11 +61,14 @@ from its lessons' quizzes and two of its coding exercises. Pass with 100% and th
 every answer is explained, and a retry draws new questions. Already know the material? The exam is
 the only key, so you can take it straight away.
 
-| Level | Parts |
-|---|---|
-| **1. Foundations** | Part 1 |
-| **2. Classical machine learning** | Parts 2 and 3 |
-| **3. Deep learning and beyond** | Parts 4 and 5 |
+| Level | Parts | Mini project |
+|---|---|---|
+| **1. Foundations** | Part 1 | Predicting house prices: scaling, gradient descent, a test against a baseline |
+| **2. Classical machine learning** | Parts 2 and 3 | A spam filter: word counts, naive Bayes, cross-validated precision and recall |
+| **3. Deep learning and beyond** | Parts 4 and 5 | A neural network from scratch: forward pass, backpropagation checked numerically, Adam |
+
+Each level also has a **mini project**: one bigger task in three checked steps that puts the
+level's lessons together.
 
 Each lesson also shows its difficulty, from Beginner to Senior, its time and its exercises.
 

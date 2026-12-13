@@ -24,7 +24,7 @@ export default function Quiz({ quiz }: { quiz: Q }) {
               const cls = !done ? "" : o.correct ? "right" : j === chosen ? "wrong" : "";
               return (
                 <label key={j} className={`option ${cls}`}>
-                  <input type="radio" name={key} checked={chosen === j} onChange={() => answer(key, j)} />
+                  <input type="radio" name={key} checked={chosen === j} onChange={() => answer(key, j, o.correct)} />
                   <Markdown text={o.text} inline />
                   {done && o.correct && <span className="tag">correct answer</span>}
                   {done && j === chosen && !o.correct && <span className="tag">your answer</span>}

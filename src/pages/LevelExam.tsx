@@ -1,9 +1,9 @@
 // A level exam: ten questions from the level's quizzes, checked together, then two coding exercises
 // run against their tests. 100% passes the level and opens the next one. Every answer is explained.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import Exercise from "../components/Exercise.tsx";
 import Markdown from "../components/Markdown.tsx";
-import { CODING, draw, levelKey, pool, QUESTIONS, STAGES, type Stage, stageOpen } from "../lib/levels.ts";
+import { CODING, draw, levelKey, lessonsOfStage, loadPool, type PoolExercise, type PoolQuestion, QUESTIONS, STAGES, type Stage, stageOpen } from "../lib/levels.ts";
 import { passLevel, useProgress } from "../lib/progress.ts";
 
 interface Saved { qs: string[]; ex: string[]; answers: Record<string, number>; checked: boolean }
@@ -15,9 +15,20 @@ const write = (n: number, s: Saved) => {
   try { localStorage.setItem(KEY(n), JSON.stringify(s)); } catch { /* private mode: kept for this visit */ }
 };
 
+type Pool = { questions: PoolQuestion[]; exercises: PoolExercise[] };
+
 export default function LevelExam({ stage }: { stage: Stage }) {
   const p = useProgress();
-  const all = useMemo(() => pool(stage), [stage]);
+  const [all, setAll] = useState<Pool | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => { loadPool(stage).then(setAll, () => setFailed(true)); }, [stage]);
+  if (!stageOpen(p.levels, stage.n)) return <Locked stage={stage} />;
+  if (!all) return <main id="main" className="page narrow"><p className="muted" role="status">{failed ? "The exam could not be loaded. Check your connection and reload the page." : "Loading the exam…"}</p></main>;
+  return <Exam stage={stage} all={all} />;
+}
+
+function Exam({ stage, all }: { stage: Stage; all: Pool }) {
+  const p = useProgress();
   const fresh = (): Saved => ({ qs: draw(all.questions, QUESTIONS).map((q) => q.key), ex: draw(all.exercises, CODING).map((e) => e.key), answers: {}, checked: false });
   const [saved, setSaved] = useState<Saved>(() => {
     const s = read(stage.n);
@@ -36,7 +47,6 @@ export default function LevelExam({ stage }: { stage: Stage }) {
   useEffect(() => { if (perfect) passLevel(levelKey(stage.n)); }, [perfect, stage.n]);
   const next = STAGES.find((s) => s.n === stage.n + 1);
 
-  if (!stageOpen(p.levels, stage.n)) return <Locked stage={stage} />;
   return (
     <main id="main" tabIndex={-1} className="page narrow exam">
       <p className="crumbs"><a href="#/">Curriculum</a> / Level {stage.n}</p>
@@ -98,7 +108,7 @@ export default function LevelExam({ stage }: { stage: Stage }) {
         ))}
       </section>
       {(passed || perfect) && next && (
-        <p className="exam-next"><a className="btn primary big" href={`#/lesson/${pool(next).questions[0]?.lesson.id ?? ""}`}>Start Level {next.n}: {next.title}</a></p>
+        <p className="exam-next"><a className="btn primary big" href={`#/lesson/${lessonsOfStage(next)[0]?.id ?? ""}`}>Start Level {next.n}: {next.title}</a></p>
       )}
     </main>
   );

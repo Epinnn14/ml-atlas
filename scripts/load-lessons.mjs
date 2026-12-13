@@ -15,3 +15,12 @@ export function loadLessons(root = process.cwd()) {
   }
   return { tracks, lessons };
 }
+
+/** The three mini projects (projects/N-slug.md), one per level, in the same format as a lesson. */
+export function loadProjects(root = process.cwd()) {
+  const dir = join(root, "projects");
+  return readdirSync(dir).filter((f) => /^\d+-.+\.md$/.test(f)).sort().map((f) => {
+    const path = `projects/${f}`;
+    return { path, ...parseLesson(readFileSync(join(root, path), "utf8"), path), stage: Number(f.split("-")[0]) };
+  });
+}

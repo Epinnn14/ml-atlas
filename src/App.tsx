@@ -1,13 +1,15 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { usePyStatus, warmUp } from "./py/runner.ts";
 import Home from "./pages/Home.tsx";
-import LessonPage from "./pages/LessonPage.tsx";
-import Formulas from "./pages/Formulas.tsx";
-import Playground from "./pages/Playground.tsx";
-import LevelExam from "./pages/LevelExam.tsx";
+const LessonPage = lazy(() => import("./pages/LessonPage.tsx"));
+const Formulas = lazy(() => import("./pages/Formulas.tsx"));
+const Playground = lazy(() => import("./pages/Playground.tsx"));
+const LevelExam = lazy(() => import("./pages/LevelExam.tsx"));
+const Review = lazy(() => import("./pages/Review.tsx"));
+const Project = lazy(() => import("./pages/Project.tsx"));
 import { STAGES } from "./lib/levels.ts";
 import Search from "./components/Search.tsx";
-import { lessonById } from "./content.ts";
+import { lessonById, PROJECTS } from "./content.ts";
 import { CODEPEDIA } from "./lib/codepedia.ts";
 import Footer from "./components/Footer.tsx";
 
@@ -55,9 +57,11 @@ export default function App() {
   useEffect(() => { if (page === "lesson" || page === "playground" || page === "level") warmUp().catch(() => {}); }, [page]);
 
   let body;
-  if (page === "lesson" && route[1] && lessonById.has(route[1])) body = <LessonPage key={route[1]} lesson={lessonById.get(route[1])!} />;
+  if (page === "lesson" && route[1] && lessonById.has(route[1])) body = <LessonPage key={route[1]} meta={lessonById.get(route[1])!} />;
   else if (page === "level" && STAGES.some((s) => String(s.n) === route[1])) body = <LevelExam key={route[1]} stage={STAGES.find((s) => String(s.n) === route[1])!} />;
   else if (page === "formulas") body = <Formulas />;
+  else if (page === "review") body = <Review />;
+  else if (page === "project" && PROJECTS.some((x) => String(x.stage) === route[1])) body = <Project key={route[1]} project={PROJECTS.find((x) => String(x.stage) === route[1])!} />;
   else if (page === "playground") body = <Playground />;
   else if (page === "" ) body = <Home />;
   else body = (
@@ -89,7 +93,7 @@ export default function App() {
             : <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>}
         </button>
       </header>
-      {body}
+      <Suspense fallback={<main id="main" className="page"><p className="muted">Loading…</p></main>}>{body}</Suspense>
       <Footer key={route.join("/")} />
     </>
   );
