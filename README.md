@@ -9,6 +9,10 @@ idea, derives the formulas, asks questions with explained answers, and gives you
 that run and are tested right on the page, like an online compiler. Nothing is sent to a server:
 Python and NumPy run inside your browser, so it also works offline on your own laptop.
 
+**In English and Indonesian.** Every lesson, exercise, quiz, mini project and the whole interface are
+available in both languages; switch with the EN / ID button in the header. Code and formulas are the
+same in both.
+
 **Open it:** [epinnn14.github.io/ml-atlas](https://epinnn14.github.io/ml-atlas/) ·
 **Offline copy:** [ml-atlas-site.zip](https://github.com/Epinnn14/ml-atlas/releases/latest/download/ml-atlas-site.zip)
 
@@ -159,6 +163,14 @@ def test_values():
 Link to another lesson with `[text](#/lesson/<file-name-without-number>)`. Put a visual on its own
 line with `<!-- viz: name -->`; the names are the keys of the table in
 [`src/viz/index.ts`](src/viz/index.ts), and the build fails on a lesson without one or with an unknown name.
+
+**The Indonesian version** of a lesson sits next to it as `NN-name.id.md`. It has only `title` and
+`summary` in its front matter, the translated text, quiz and hints, and no code: each exercise keeps
+its header and replaces the code blocks with a `~~~checks` block holding one translated test
+sentence per line, in the order of the tests. Starter, solution and tests come from the English
+lesson. The build fails when a translation's exercises, visuals, quiz answers or formulas no longer
+line up with the English lesson, so the two cannot drift apart. Words on the visuals are translated
+in [`src/viz/id.ts`](src/viz/id.ts).
 
 ### Checks
 

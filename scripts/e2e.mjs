@@ -204,6 +204,41 @@ for (const [label, opts, theme] of [["phone", { viewport: { width: 390, height: 
   await page.context().close();
 }
 
+// 6. Indonesian: every lesson opens in Indonesian, check sentences are translated, a project too
+{
+  const { readFileSync, existsSync } = await import("node:fs");
+  const idTitle = (path) => {
+    const f = path.replace(/\.md$/, ".id.md");
+    return existsSync(f) ? readFileSync(f, "utf8").match(/^title:\s*(.+)$/m)?.[1].trim() : null;
+  };
+  const page = await open("id", { viewport: { width: 1280, height: 860 } }, "light");
+  await page.addInitScript(() => { try { localStorage.setItem("ml-atlas:locale", "id"); } catch {} });
+  await page.goto(base);
+  await page.locator("h1").first().waitFor();
+  if ((await page.locator("html").getAttribute("lang")) !== "id") problems.push("id: <html lang> is not id");
+  for (const l of lessons) {
+    const want = idTitle(l.path);
+    if (!want) { problems.push(`id: ${l.id} has no Indonesian file`); continue; }
+    await page.goto(`${base}#/lesson/${l.id}`);
+    await page.locator("main h1").first().waitFor({ timeout: 15000 }).catch(() => {});
+    const got = (await page.locator("main h1").first().innerText().catch(() => "")).trim();
+    if (got !== want) problems.push(`id: ${l.id} shows "${got}", expected "${want}"`);
+  }
+  await page.goto(`${base}#/lesson/${lessons[0].id}`);
+  const ex = page.locator("section.exercise").first();
+  await ex.waitFor({ timeout: 15000 });
+  await ex.getByRole("button", { name: "Solusi" }).click();
+  await ex.getByRole("button", { name: /^Periksa/ }).click();
+  await ex.getByText(/Semua \d+ pemeriksaan lulus\./).waitFor({ timeout: 90000 }).catch(() => problems.push("id: the solution does not pass in Indonesian mode"));
+  const first = (await ex.locator(".report li").first().innerText().catch(() => "")).replace(/^lulus:\s*/, "");
+  if (/^test_/.test(first)) problems.push(`id: check sentences are not translated: ${first}`);
+  await page.screenshot({ path: `${out}/id-lesson.png` });
+  await page.goto(`${base}#/project/3`);
+  await page.locator("h1").first().waitFor({ timeout: 15000 });
+  if (!(await page.locator("h1").first().innerText()).includes("Proyek mini")) problems.push("id: project 3 is not in Indonesian");
+  await page.context().close();
+}
+
 await browser.close();
 server.kill();
 if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
