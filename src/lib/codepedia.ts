@@ -1,6 +1,7 @@
 // codepedia, the sister site for learning Python itself. Both sites live on epinnn14.github.io, so the
 // chapters this learner has read there are in the same localStorage and can be shown here.
 export const CODEPEDIA = "https://epinnn14.github.io/codepedia/";
+export const DATA_ATLAS = "https://epinnn14.github.io/data-atlas/";
 
 const BASICS = ["intro", "variables", "operators", "strings", "input-output", "conditionals", "loops", "functions", "collections", "maps-sets", "oop", "interfaces", "errors", "modules", "files", "functional", "memory", "concurrency", "testing", "idioms"];
 const DATA = ["numpy-arrays", "numpy-math", "pandas-dataframes", "pandas-analysis", "matplotlib", "data-project"];

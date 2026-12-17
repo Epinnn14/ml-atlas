@@ -21,6 +21,8 @@ plus a little NumPy. Learn that first on [codepedia](https://epinnn14.github.io/
 self-study course: its Python basics and its *Python for data* chapters (NumPy, pandas, matplotlib)
 lead straight here. The two sites work together: the home page shows your path through both, lessons
 link to the codepedia chapter that explains the Python they use, and one progress file holds both.
+A third sister site, [data-atlas](https://epinnn14.github.io/data-atlas/), teaches SQL, data analysis,
+data engineering and information systems; the same progress file holds it too.
 
 ![The curriculum](docs/home.png)
 

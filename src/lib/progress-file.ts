@@ -1,6 +1,6 @@
-// Saving and loading progress as a file. ml-atlas and codepedia share an origin (epinnn14.github.io), so one
-// file holds both sites. The format is the same as codepedia's src/progress.ts; keep the two in step.
-export const PREFIXES = ["codepedia:", "ml-atlas:"];
+// Saving and loading progress as a file. ml-atlas, codepedia and data-atlas share an origin (epinnn14.github.io),
+// so one file holds all three sites. The format is the same as codepedia's src/progress.ts; keep the two in step.
+export const PREFIXES = ["codepedia:", "ml-atlas:", "data-atlas:"];
 
 export interface ProgressFile {
   app: "codepedia+ml-atlas";
@@ -38,7 +38,7 @@ export function downloadProgress() {
   const blob = new Blob([JSON.stringify(collectProgress(), null, 1)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `codepedia-ml-atlas-progress-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `epinnn14-progress-${new Date().toISOString().slice(0, 10)}.json`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }

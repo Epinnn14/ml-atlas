@@ -11,7 +11,7 @@ const Project = lazy(() => import("./pages/Project.tsx"));
 import { STAGES } from "./lib/levels.ts";
 import Search from "./components/Search.tsx";
 import { lessonById, PROJECTS } from "./content.ts";
-import { CODEPEDIA } from "./lib/codepedia.ts";
+import { CODEPEDIA, DATA_ATLAS } from "./lib/codepedia.ts";
 import Footer from "./components/Footer.tsx";
 
 function useRoute(): string[] {
@@ -88,6 +88,7 @@ export default function App() {
           <a href="#/formulas" aria-current={page === "formulas" ? "page" : undefined}>{tr("Formulas", "Rumus")}</a>
           <a href="#/playground" aria-current={page === "playground" ? "page" : undefined}>Playground</a>
           <a className="site-jump" href={CODEPEDIA} aria-label={tr("codepedia: learn Python first", "codepedia: belajar Python dulu")}>codepedia</a>
+          <a className="site-jump" href={DATA_ATLAS} aria-label={tr("data-atlas: SQL, data analysis and engineering", "data-atlas: SQL, analisis dan engineering data")}>data-atlas</a>
         </nav>
         <Search />
         <PyBadge />
