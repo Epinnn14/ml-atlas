@@ -263,7 +263,8 @@ details summary { cursor: pointer; font-size: 14px; color: var(--muted); }
 .f-item dd { margin: 4px 0 0; overflow-x: auto; overflow-y: hidden; }
 
 /* narrower screens: a shorter search box and the Python status as a dot, so the bar stays on one line */
-@media (max-width: 1320px) { .top { gap: 14px; } .search { width: min(220px, 100%); } .py-badge { font-size: 0; gap: 0; } .py-badge .dot { width: 10px; height: 10px; } .top nav a { padding: 6px 8px; } }
+@media (max-width: 1320px) { .top { gap: 14px; } .search { width: min(220px, 100%); } .top nav a { padding: 6px 8px; } }
+@media (max-width: 1200px) { .py-badge { font-size: 0; gap: 0; } .py-badge .dot { width: 10px; height: 10px; } }
 /* below 1000px the bar wraps: brand and buttons, then the links, then search */
 @media (max-width: 1000px) {
   .top { flex-wrap: wrap; gap: 10px; padding: 10px 16px; position: static; }
